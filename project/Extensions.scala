@@ -3,6 +3,7 @@
 import sbt.*
 import sbt.Keys.*
 import sbt.VirtualAxis.PlatformAxis
+import sbtmatrixsources.ProjectMatrixRows.*
 
 object Extensions {
 
@@ -69,41 +70,6 @@ object Extensions {
     res.result()
   }
 
-  // the trees a platform reads: its own, and every tree it shares
-  private val allPlatformAxes =
-    Seq(VirtualAxis.jvm, VirtualAxis.js, VirtualAxis.native).map(_.value).sorted.toIndexedSeq
-
-  private def platformDirs(platform: String): Seq[String] = {
-    val builder = Seq.newBuilder[String]
-    builder += "shared"
-    builder += platform
-    val idx = allPlatformAxes.indexOf(platform)
-    if (idx >= 0) {
-      allPlatformAxes.take(idx).foreach { x => builder += s"$x-$platform" }
-      allPlatformAxes.drop(idx + 1).foreach { x => builder += s"$platform-$x" }
-    }
-    builder.result()
-  }
-
-  private def platformOf(axes: Seq[VirtualAxis]) = axes.collectFirst { case a: VirtualAxis.PlatformAxis => a.value }
-
-  /* crossProject's layout, wired by hand: a matrix has one base directory, so a cell reads the
-   * trees its own platform names. Absent directories are harmless. */
-  def roots(base: File, cfg: String) = Def.setting(platformOf(virtualAxes.value).fold(Seq.empty[File]) { platform =>
-    val variants = "scala" :: scalaVersionDirs(scalaVersion.value)
-    // a matrix base may be relative, and a relative source root resolves against the wrong directory
-    val root = IO.resolve((ThisBuild / baseDirectory).value, base)
-    val res = Seq.newBuilder[File]
-    res += srcWithRoot(root, platform, cfg) / "java"
-    for (dir <- platformDirs(platform); src = srcWithRoot(root, dir, cfg); variant <- variants) res += src / variant
-    res.result()
-  })
-
-  def unmanagedSources(base: File) = Def.settings(
-    Compile / unmanagedSourceDirectories ++= roots(base, "main").value,
-    Test / unmanagedSourceDirectories ++= roots(base, "test").value
-  )
-
   /* `bspEnabled := false` leaves a row out of the BSP workspace, so an IDE does not import it.
    * IntelliJ can't load multiple versions, though, so force 2.13 if `ide.scala` is absent. */
   private val ideScala = {
@@ -127,30 +93,31 @@ object Extensions {
     if (skip) Seq(bspEnabled := false) else Nil
   }
 
+  private val allScalaAxes = CrossVersionAxes.abi(allScalaVersions *)
+
   implicit class MatrixExtensions(private val self: Matrix) extends AnyVal {
+    private def rows(platform: PlatformAxis, axes: CrossVersionAxes)(ss: String => Def.SettingsDefinition): Matrix =
+      self.addPlatformsBy(platform)(axes)((_, sv) =>
+        _.settings(ss(sv.scalaVersion)).settings(ideSkip(platform, sv.scalaVersion) *)
+      )
+
     // projectMatrix names a row after the val it is assigned to, so it arrives as the receiver
     def jvmRows(versions: Iterable[String])(ss: String => Def.SettingsDefinition): Matrix =
-      versions.foldLeft(self)((m, v) => m.crossJvmRows(v)(Nil, ss(v)))
-
-    // one row at a time, so each one knows the version it is built for
-    def crossJvmRows(sv: String*)(axes: List[VirtualAxis], ss: Def.SettingsDefinition*): Matrix = sv
-      .foldLeft(self)((m, v) => m.jvmPlatform(Seq(v), axes, ss.flatMap(_.settings) ++ ideSkip(VirtualAxis.jvm, v)))
+      rows(VirtualAxis.jvm, CrossVersionAxes.abi(versions.toSeq *))(ss)
 
     // one row per published version
-    def withJvm(ss: Def.SettingsDefinition*): Matrix = crossJvmRows(allScalaVersions *)(Nil, ss *)
-    def crossJvm(ss: Def.SettingsDefinition*): Matrix = self.withJvm(ss *)
+    def crossJvm(ss: Def.SettingsDefinition*): Matrix =
+      rows(VirtualAxis.jvm, allScalaAxes)(_ => Def.settings(ss *))
 
-    def withJs(ss: Def.SettingsDefinition*): Matrix = allScalaVersions
-      .foldLeft(self)((m, v) => m.jsPlatform(Seq(v), ss.flatMap(_.settings) ++ ideSkip(VirtualAxis.js, v)))
-    def crossJs(ss: Def.SettingsDefinition*): Matrix = self.withJs(ss *)
+    def crossJs(ss: Def.SettingsDefinition*): Matrix =
+      rows(VirtualAxis.js, allScalaAxes)(_ => Def.settings(ss *))
 
-    def withNative(ss: Def.SettingsDefinition*): Matrix = allScalaVersions
-      .foldLeft(self)((m, v) => m.nativePlatform(Seq(v), ss.flatMap(_.settings) ++ ideSkip(VirtualAxis.native, v)))
-    def crossNative(ss: Def.SettingsDefinition*): Matrix = self.withNative(ss *)
+    def crossNative(ss: Def.SettingsDefinition*): Matrix =
+      rows(VirtualAxis.native, allScalaAxes)(_ => Def.settings(ss *))
 
     // the next Scala is tested, never published
     def jvmScala3Next(ss: Def.SettingsDefinition*): Matrix =
-      crossJvmRows(scala3next)(List(VirtualAxis.scalaPartialVersion(scala3next)), unpublished ++ ss *)
+      rows(VirtualAxis.jvm, CrossVersionAxes.partial(scala3next))(_ => Def.settings(unpublished ++ ss *))
 
     // a row per published version, and one for the next Scala
     def allJvm(ss: Def.SettingsDefinition*): Matrix = self.crossJvm(ss *).jvmScala3Next(ss *)
@@ -159,8 +126,8 @@ object Extensions {
     def allJvmRows(ss: String => Def.SettingsDefinition): Matrix =
       jvmScala3Next(ss(scala3next)).jvmRows(allScalaVersions)(ss)
 
-    // the shared tree and each platform's own, as crossProject would read them
-    def crossAll: Matrix = self.settings(unmanagedSources(self.base)).allJvm().withJs().withNative()
+    // a row for every platform: JVM with the next Scala, JS and Native
+    def crossAll: Matrix = self.allJvm().crossJs().crossNative()
 
   }
 

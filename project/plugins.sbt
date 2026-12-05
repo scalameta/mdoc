@@ -2,6 +2,8 @@ addSbtPlugin("com.eed3si9n" % "sbt-buildinfo" % "0.13.2")
 
 addSbtPlugin("com.github.sbt" % "sbt-ci-release" % "1.12.1")
 
+addSbtPlugin("com.github.sbt" % "sbt-matrix-sources" % "0.2.0")
+
 addSbtPlugin("org.scala-js" % "sbt-scalajs" % "1.23.0")
 
 addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.12")
