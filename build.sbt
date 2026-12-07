@@ -111,8 +111,23 @@ lazy val sharedSettings = List(
     if213 = List("-release", "11", "-Xsource-features:case-apply-copy-access"),
     if212 = List("-Xexperimental", "-release", "8"),
     if3 = List("-language:implicitConversions", "-Ximport-suggestion-timeout", "0")
-  )
+  ),
+  fatalWarnings(Compile),
+  fatalWarnings(Test)
 )
+
+/* Warnings fail the build on final Scala releases, not on an RC such as CI's; 2.12 also enables
+ * higherKinds, whose feature warning is fatal only then. Only our compile tasks take these flags:
+ * mdoc passes Compile / scalacOptions to the documents it compiles. */
+def fatalWarnings(config: Configuration) = config / compile / scalacOptions ++= {
+  if (!releasedScalaVersions(scalaVersion.value)) Nil
+  else crossSetting(
+    scalaVersion.value,
+    if212 = List("-Xfatal-warnings", "-language:higherKinds"),
+    if213 = List("-Werror"),
+    if3 = List("-Werror")
+  )
+}
 
 lazy val sharedJavaSettings = List(
   javacOptions ++= Seq("--release", "11")

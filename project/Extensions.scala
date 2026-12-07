@@ -35,6 +35,7 @@ object Extensions {
   def scala3Sbt = "3.9.0"
   def scala2Versions = List(scala212, scala213)
   def allScalaVersions = scala2Versions :+ scala3
+  def releasedScalaVersions = allScalaVersions.toSet + scala3next + scala3Sbt
 
   val isScala212 = Def.setting {
     VersionNumber(scalaVersion.value).matchesSemVer(SemanticSelector("2.12.x"))

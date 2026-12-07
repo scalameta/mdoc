@@ -13,7 +13,7 @@ addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.13")
 scalacOptions += "-Wconf:msg=watchSources is deprecated:s"
 
 // the meta-build compiles the plugin's sources, whose own row enables implicit conversions
-scalacOptions += "-language:implicitConversions"
+scalacOptions ++= List("-language:implicitConversions", "-Werror")
 
 libraryDependencies ++= List(
   "org.jsoup" % "jsoup" % "1.23.2"
