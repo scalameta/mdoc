@@ -103,10 +103,12 @@ LocalRootProject / crossScalaVersions := Nil
 lazy val sharedSettings = List(
   // mdoc-interfaces is Java, so its row carries whichever Scala version the build defaults to
   allowMismatchScala := true,
+  /* 2.x reads Scala 3 syntax, such as `xs*`, and 2.13 gives a case class's copy and apply the
+   * constructor's access, as Scala 3 does */
   scalacOptions ++= crossSetting(
     scalaVersion.value,
-    if2 = List("-Yrangepos", "-deprecation"),
-    if213 = List("-release", "11"),
+    if2 = List("-Yrangepos", "-deprecation", "-Xsource:3"),
+    if213 = List("-release", "11", "-Xsource-features:case-apply-copy-access"),
     if212 = List("-Xexperimental", "-release", "8"),
     if3 = List("-language:implicitConversions", "-Ximport-suggestion-timeout", "0")
   )
@@ -387,9 +389,6 @@ lazy val plugin = project
       }),
     crossScalaVersions := List(scala212, scala3Sbt),
     moduleName := "sbt-mdoc",
-    scalacOptions ++= {
-      if (scalaBinaryVersion.value == "2.12") Seq("-Xsource:3") else Nil
-    },
     libraryDependencies ++= List(
       "org.jsoup" % "jsoup" % "1.23.2",
       "org.scalacheck" %% "scalacheck" % V.scalacheck % Test,

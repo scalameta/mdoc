@@ -20,8 +20,8 @@ object Dependencies {
   ): MarkdownCompiler = {
     val jars = coursierapi.Fetch
       .create()
-      .addDependencies(instrumented.dependencies.toArray: _*)
-      .addRepositories(instrumented.repositories.toArray: _*)
+      .addDependencies(instrumented.dependencies.toSeq *)
+      .addRepositories(instrumented.repositories *)
       .withCache(Cache.create().withLogger(settings.coursierLogger))
       .fetch()
       .asScala
