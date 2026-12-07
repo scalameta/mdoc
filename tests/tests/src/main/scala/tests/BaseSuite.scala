@@ -8,7 +8,7 @@ import tests.markdown.Compat
 
 class BaseSuite extends FunSuite {
   // a suite compiles and links its own input, which takes minutes on a Windows runner
-  override def munitTimeout = 3.minutes
+  override def munitTimeout: Duration = 3.minutes
 
   def postProcessObtained: Map[Compat.ScalaVersion, String => String] = Map.empty
   def postProcessExpected: Map[Compat.ScalaVersion, String => String] = Map.empty
