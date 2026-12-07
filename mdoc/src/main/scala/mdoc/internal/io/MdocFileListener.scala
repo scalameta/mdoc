@@ -20,7 +20,7 @@ final class MdocFileListener(
     runAction: DirectoryChangeEvent => Unit
 ) extends DirectoryChangeListener {
   private var myIsWatching: Boolean = true
-  private var watcher: DirectoryWatcher = _
+  private var watcher: DirectoryWatcher = null
   private def blockUntilEnterKey(): Unit = {
     try {
       new Scanner(in).nextLine()

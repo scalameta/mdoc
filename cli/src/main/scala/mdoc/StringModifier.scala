@@ -7,7 +7,7 @@ import metaconfig.ConfError
 import metaconfig.generic.Surface
 import scala.meta.inputs.Input
 import mdoc.internal.cli.Settings
-import scala.collection.JavaConverters._
+import scala.jdk.CollectionConverters._
 
 trait StringModifier {
   val name: String

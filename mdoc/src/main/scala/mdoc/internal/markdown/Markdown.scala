@@ -131,7 +131,8 @@ object Markdown {
       inputFile,
       settings
     )
-    val processor = new Processor()(context)
+    implicit val ctx: Context = context
+    val processor = new Processor()
     processor.processDocument(file)
     file.renderToString
   }

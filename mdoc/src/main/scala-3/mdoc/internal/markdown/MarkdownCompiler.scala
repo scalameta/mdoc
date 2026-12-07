@@ -21,7 +21,6 @@ import mdoc.internal.pos.PositionSyntax._
 import mdoc.internal.pos.PositionSyntax
 import mdoc.internal.pos.PositionSyntax._
 
-import scala.collection.JavaConverters._
 import scala.collection.Seq
 import scala.meta.Classpath
 import scala.meta.AbsolutePath
@@ -207,7 +206,7 @@ class MarkdownCompiler(
       className: String,
       fileImports: List[FileImport],
       retry: Int = 0
-  ): Option[Class[_]] = {
+  ): Option[Class[?]] = {
     compileSources(input, vreporter, edit, fileImports)
     if (!context.reporter.hasErrors) {
       val loader = new AbstractFileClassLoader(target, appClassLoader)

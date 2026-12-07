@@ -259,7 +259,7 @@ case class Settings(
       }.getOrElse(this)
       val base = conf.get[String]("propertyFileName")
         .map(withCwd.withPropertiesFromFile).getOrElse(withCwd)
-      conf.as[Settings](Settings.decoder(base)).map(_.addSite(base.site))
+      Settings.decoder(base).read(conf).map(_.addSite(base.site))
     }
   }
 

@@ -8,6 +8,13 @@ addSbtPlugin("org.scala-js" % "sbt-scalajs" % "1.23.0")
 
 addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.13")
 
+/* silence the deprecation of watchSources in build.sbt; watchTriggers would replace the
+ * watched sources of `~`, not extend them. @nowarn misses a warning inside sbt's macros. */
+scalacOptions += "-Wconf:msg=watchSources is deprecated:s"
+
+// the meta-build compiles the plugin's sources, whose own row enables implicit conversions
+scalacOptions += "-language:implicitConversions"
+
 libraryDependencies ++= List(
   "org.jsoup" % "jsoup" % "1.23.2"
 )

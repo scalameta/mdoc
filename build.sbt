@@ -69,21 +69,21 @@ inThisBuild(
     scalaVersion := scala213,
     organization := "org.scalameta",
     licenses := Seq(
-      "Apache-2.0" -> url("http://www.apache.org/licenses/LICENSE-2.0")
+      "Apache-2.0" -> uri("http://www.apache.org/licenses/LICENSE-2.0")
     ),
-    homepage := Some(url("https://github.com/scalameta/mdoc")),
+    homepage := Some(uri("https://github.com/scalameta/mdoc")),
     developers := List(
       Developer(
         "jvican",
         "Jorge Vicente Cantero",
         "jorgevc@fastmail.es",
-        url("https://jvican.github.io/")
+        uri("https://jvican.github.io/")
       ),
       Developer(
         "olafurpg",
         "Ólafur Páll Geirsson",
         "olafurpg@gmail.com",
-        url("https://geirsson.com")
+        uri("https://geirsson.com")
       )
     ),
     testFrameworks := List(new TestFramework("munit.Framework")),
@@ -165,7 +165,7 @@ lazy val runtime = projectMatrix.allJvm()
 lazy val depScalameta = Def.settings(
   libraryDependencies += {
     ("org.scalameta" %% "scalameta" % V.scalameta)
-      .exclude("com.lihaoyi", s"sourcecode_${scalaBinaryVersion.value}")
+      .exclude("com.lihaoyi" %% "sourcecode")
   }
 )
 
@@ -184,6 +184,10 @@ lazy val cli = projectMatrix.allJvm()
       "com.vladsch.flexmark" % "flexmark-all" % "0.64.8",
       "com.lihaoyi" %% "pprint" % V.pprint,
       "org.scalameta" %% "metaconfig-typesafe-config" % V.metaconfig
+    ),
+    // scala.jdk.CollectionConverters comes to 2.12 from this library
+    scala212LibraryDependencies(
+      List("org.scala-lang.modules" %% "scala-collection-compat" % "2.14.0")
     ),
     depScalameta
   )
@@ -439,9 +443,9 @@ lazy val jsWorker =
       sharedJavaSettings,
       moduleName := "mdoc-js-worker",
       libraryDependencies ++= Seq(
-        "org.scala-js" %% "scalajs-linker" % scalaJSVersion % Provided cross
-          CrossVersion.for3Use2_13,
-        "com.armanbilge" %% "scalajs-importmap" % "0.2.0" cross CrossVersion.for3Use2_13
+        ("org.scala-js" %% "scalajs-linker" % scalaJSVersion % Provided)
+          .cross(CrossVersion.for3Use2_13),
+        ("com.armanbilge" %% "scalajs-importmap" % "0.2.0").cross(CrossVersion.for3Use2_13)
       )
     )
 

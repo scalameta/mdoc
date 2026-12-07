@@ -15,7 +15,7 @@ object Document {
 final case class Section(statements: List[Statement])
 
 final case class Statement(
-    binders: List[Binder[_]],
+    binders: List[Binder[?]],
     out: String,
     position: RangePosition
 )

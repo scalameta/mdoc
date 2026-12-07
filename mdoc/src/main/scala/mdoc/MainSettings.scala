@@ -47,13 +47,13 @@ final class MainSettings private (
     withOutputPaths(List(out))
   }
   def withOutputPaths(out: List[Path]): MainSettings = {
-    copy(settings.copy(out = out.map(AbsolutePath(_)(settings.cwd))))
+    copy(settings.copy(out = out.map(AbsolutePath(_))))
   }
   def withIn(in: Path): MainSettings = {
     withInputPaths(List(in))
   }
   def withInputPaths(in: List[Path]): MainSettings = {
-    copy(settings.copy(in = in.map(AbsolutePath(_)(settings.cwd))))
+    copy(settings.copy(in = in.map(AbsolutePath(_))))
   }
   def withClasspath(classpath: String): MainSettings = {
     copy(settings.copy(classpath = classpath))
@@ -111,8 +111,8 @@ final class MainSettings private (
     copy(settings.copy(screenHeight = screenHeight))
   }
 
-  private[this] implicit def cwd: AbsolutePath = settings.cwd
-  private[this] def copy(
+  private implicit def cwd: AbsolutePath = settings.cwd
+  private def copy(
       settings: Settings = this.settings,
       reporter: Reporter = this.reporter
   ): MainSettings = {
