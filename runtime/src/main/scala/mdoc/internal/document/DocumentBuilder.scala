@@ -13,7 +13,7 @@ trait DocumentBuilder {
 
   def app(): Unit
 
-  private val myBinders = ArrayBuffer.empty[Binder[_]]
+  private val myBinders = ArrayBuffer.empty[Binder[?]]
   private val myStatements = ArrayBuffer.empty[Statement]
   private val mySections = ArrayBuffer.empty[Section]
   private val myOut = new ByteArrayOutputStream()

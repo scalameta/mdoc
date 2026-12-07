@@ -5,7 +5,6 @@ import com.vladsch.flexmark.ext.yaml.front.matter.YamlFrontMatterExtension
 import com.vladsch.flexmark.formatter.Formatter
 import com.vladsch.flexmark.parser.Parser
 import mdoc.internal.markdown.Markdown
-import scala.collection.JavaConverters._
 
 class FrontmatterSuite extends BaseMarkdownSuite {
 

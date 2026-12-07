@@ -17,8 +17,8 @@ object Macros {
         case p => if (p.isRange) p.start else p.point
       }
     }.min
-    val g = c.asInstanceOf[reflect.macros.runtime.Context].global
-    val parser = g.newUnitParser(fileContent.drop(start))
+    val ctx = c.asInstanceOf[reflect.macros.runtime.Context]
+    val parser = ctx.global.newUnitParser(fileContent.drop(start))
     parser.expr()
     val end = parser.in.lastOffset
     val txt = fileContent.slice(start, start + end)

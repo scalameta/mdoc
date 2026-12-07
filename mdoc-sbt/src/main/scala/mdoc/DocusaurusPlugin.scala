@@ -128,7 +128,7 @@ object DocusaurusPlugin extends AutoPlugin with MdocPluginCompat {
         "js-out-prefix" -> "assets"
       ),
       docusaurusPublishGhpages := {
-        m.mdoc.toTask(" ").value
+        val _ = m.mdoc.toTask(" ").value
         val version = docusaurusVersion.value
 
         val tmp =
@@ -151,7 +151,7 @@ object DocusaurusPlugin extends AutoPlugin with MdocPluginCompat {
         ).execute()
       },
       docusaurusCreateSite := {
-        (Compile / m.mdoc).toTask(" ").value
+        val _ = (Compile / m.mdoc).toTask(" ").value
         val version = docusaurusVersion.value
         Process(List("yarn", "install"), cwd = website.value).execute()
         Process("yarn" :: version.buildArgs, cwd = website.value).execute()
@@ -180,7 +180,7 @@ object DocusaurusPlugin extends AutoPlugin with MdocPluginCompat {
         val directory = doc.value
         val jar = target.value / "docusaurus.jar"
         val files = listJarFiles(directory.toPath)
-        IO.jar(files, jar, new java.util.jar.Manifest())
+        IO.jar(files, jar, new java.util.jar.Manifest(), None)
         jar
       }).value
     )

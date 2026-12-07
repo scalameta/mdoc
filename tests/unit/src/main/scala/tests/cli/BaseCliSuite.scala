@@ -15,7 +15,7 @@ import tests.markdown.Compat
 
 abstract class BaseCliSuite extends BaseSuite {
   class TemporaryDirectory(name: String) extends Fixture[AbsolutePath](name) {
-    var path: AbsolutePath = _
+    var path: AbsolutePath = null
     def apply(): AbsolutePath = path
     override def beforeEach(context: BeforeEach): Unit = {
       path = AbsolutePath(Files.createTempDirectory(name))
@@ -39,7 +39,7 @@ abstract class BaseCliSuite extends BaseSuite {
         }
       }
     )
-  override def munitFixtures: Seq[Fixture[_]] = List(in, out)
+  override def munitFixtures: Seq[Fixture[AbsolutePath]] = List(in, out)
   private val myStdout = new ByteArrayOutputStream()
   def checkCli(
       name: TestOptions,

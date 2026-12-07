@@ -2,7 +2,7 @@ package mdoc.internal.cli
 
 import java.nio.file.Files
 import java.util.Properties
-import scala.collection.JavaConverters._
+import scala.jdk.CollectionConverters._
 import scala.meta.io.AbsolutePath
 import java.io.File
 
@@ -25,7 +25,7 @@ object MdocProperties {
   def fromProps(props: Properties, cwd: AbsolutePath): MdocProperties = {
     def getPath(key: String): Option[List[AbsolutePath]] = {
       Option(props.getProperty(key)).map { paths =>
-        paths.split(File.pathSeparatorChar).toList.map(path => AbsolutePath(path)(cwd))
+        paths.split(File.pathSeparatorChar).toList.map(path => cwd.resolve(path))
       }
     }
     MdocProperties(

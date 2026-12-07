@@ -11,6 +11,7 @@ import org.scalajs.linker.interface.ModuleKind
 import ModuleType._
 import org.scalajs.linker.PathIRContainer
 import org.scalajs.linker.interface.IRFile
+import scala.annotation.nowarn
 import scala.concurrent.Await
 import scala.concurrent.duration.Duration
 import java.{util => ju}
@@ -18,7 +19,6 @@ import org.scalajs.logging.Logger
 import org.scalajs.logging.Level
 import org.scalajs.linker.standard.MemIRFileImpl
 import org.scalajs.linker.interface.Semantics
-import scala.collection.JavaConverters._
 import com.armanbilge.sjsimportmap.ImportMappedIRFile
 
 class ScalaJSWorker(
@@ -27,6 +27,8 @@ class ScalaJSWorker(
 ) extends ScalajsWorkerApi {
   case class IFile(mem: IRFile) extends ScalajsWorkerApi.IRFile
 
+  // Scala.js deprecated the Closure Compiler without a replacement; the option still works
+  @nowarn("msg=Closure Compiler")
   val linker = {
     val cfg =
       StandardConfig()
@@ -47,11 +49,10 @@ class ScalaJSWorker(
     StandardImpl.clearableLinker(cfg)
   }
 
-  def esModuleRemapFunction: String => String =
-    config.importMap.asScala.toSeq.foldLeft((in: String) => in) { case (fct, (s1, s2)) =>
-      val fct2: (String => String) = (in => in.replace(s1, s2))
-      (in => fct(fct2(in)))
-    }
+  def esModuleRemapFunction: String => String = {
+    val entries = config.importMap.entrySet.toArray(Array.empty[ju.Map.Entry[String, String]])
+    in => entries.foldRight(in)((entry, out) => out.replace(entry.getKey, entry.getValue))
+  }
 
   val remapImportsInIRFile: IRFile => IRFile =
     if (config.importMap.isEmpty) identity
@@ -93,8 +94,11 @@ class ScalaJSWorker(
     val javaMap: ju.Map[String, Array[Byte]] = new ju.HashMap[String, Array[Byte]]
 
     report.publicModules.foreach { m =>
-      mem.content(m.jsFileName).foreach { content =>
-        javaMap.put(m.jsFileName, content)
+      // moduleFileName needs a Scala.js 1.23 linker; jsFileName also works with older linkers
+      @nowarn("cat=deprecation&msg=jsFileName")
+      val fileName = m.jsFileName
+      mem.content(fileName).foreach { content =>
+        javaMap.put(fileName, content)
       }
     }
 

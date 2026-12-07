@@ -1,7 +1,6 @@
 package mdoc.internal.cli
 
 import java.nio.file.Files
-import scala.collection.JavaConverters._
 import metaconfig.ConfError
 import metaconfig.Configured
 import mdoc.Reporter

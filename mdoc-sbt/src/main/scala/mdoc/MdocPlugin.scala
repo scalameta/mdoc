@@ -99,7 +99,7 @@ object MdocPlugin extends AutoPlugin with MdocPluginCompat {
       mdocPropertiesPrefix := "",
       esModuleImportJSMapFile := None,
       mdoc := Def.inputTaskDyn {
-        validateSettings.value
+        val _ = validateSettings.value
         val parsed = sbt.complete.DefaultParsers.spaceDelimited("<arg>").parsed
         val args = Iterator(
           mdocExtraArguments.value,
