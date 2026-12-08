@@ -43,8 +43,9 @@ class BlockquoteFenceSuite extends BaseMarkdownSuite {
       |> ```
     """.stripMargin,
     """
-      |> ```scala mdoc
+      |> ```scala
       |> val msg = "Hello!"
+      |> // msg: String = "Hello!"
       |> ```
     """.stripMargin,
     settings = blockquote
@@ -60,10 +61,11 @@ class BlockquoteFenceSuite extends BaseMarkdownSuite {
       |> ```
     """.stripMargin,
     """
-      |> ```scala mdoc
+      |> ```scala
       |> val xs = List(1, 2, 3)
       |>   .map(_ + 1)
       |>   .filter(_ > 2)
+      |> // xs: List[Int] = List(3, 4)
       |> ```
     """.stripMargin,
     settings = blockquote
@@ -83,8 +85,9 @@ class BlockquoteFenceSuite extends BaseMarkdownSuite {
     """
       |> [!NOTE]
       |> This can be simplified to:
-      |> ```scala mdoc
+      |> ```scala
       |> val x = 1
+      |> // x: Int = 1
       |> ```
       |
       |---

@@ -239,9 +239,13 @@ class MarkdownPartSuite extends tests.BaseSuite {
       |""".stripMargin,
     blockquoteSettings,
     List(
-      Text("> ```scala mdoc\n"),
-      Text("> println(42)\n"),
-      Text("> ```\n"),
+      CodeFence(
+        Text("```"),
+        Text("scala mdoc\n"),
+        Text("println(42)"),
+        Text("\n```\n"),
+        Text("> ")
+      ),
       Text("\n"),
       Text("---\n")
     )
@@ -257,9 +261,9 @@ class MarkdownPartSuite extends tests.BaseSuite {
       Text("> ")
     ),
     """> ```scala mdoc
-      |  println(42)
-      |  println(52)
-      |  ```
+      |> println(42)
+      |> println(52)
+      |> ```
       |""".stripMargin
   )
 }
