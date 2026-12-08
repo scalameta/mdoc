@@ -3,7 +3,7 @@ package mdoc.docs
 import java.nio.charset.StandardCharsets
 import mdoc.Reporter
 import mdoc.StringModifier
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import scala.meta.inputs.Input
 import scala.meta.inputs.Position
 import scala.meta.internal.io.FileIO

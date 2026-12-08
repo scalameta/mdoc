@@ -91,7 +91,7 @@ object MarkdownPart {
 }
 
 sealed abstract class MarkdownPart {
-  import MarkdownPart.syntax._
+  import MarkdownPart.syntax.*
 
   var posBeg: Int = 0
   var posEnd: Int = -1
@@ -128,7 +128,7 @@ sealed abstract class MarkdownPart {
     }
 }
 final case class Text(value: String) extends MarkdownPart {
-  import MarkdownPart.syntax._
+  import MarkdownPart.syntax.*
 
   def dropLinePrefix(indent: Int): Text = {
     if (indent > 0) {

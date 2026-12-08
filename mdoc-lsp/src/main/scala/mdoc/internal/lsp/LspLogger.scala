@@ -5,7 +5,7 @@ import org.eclipse.lsp4j.MessageType
 import scribe.Level
 import scribe.LogRecord
 import scribe.Logger
-import scribe.format._
+import scribe.format.*
 import scribe.writer.Writer
 
 /** Scribe logging handler that forwards logging messages to the LSP editor client.

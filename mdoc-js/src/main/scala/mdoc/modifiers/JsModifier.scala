@@ -6,7 +6,7 @@ import mdoc.internal.cli.ScalacOptions
 import mdoc.internal.io.ConsoleReporter
 import mdoc.internal.livereload.Resources
 import mdoc.internal.markdown.{CodeBuilder, Gensym, MarkdownCompiler}
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import mdoc.internal.pos.TokenEditDistance
 
 import scala.collection.mutable.ListBuffer
@@ -23,7 +23,7 @@ import java.net.URL
 import java.nio.file.Path
 import scala.concurrent.Future
 import java.nio.file.Paths
-import mdoc.js.interfaces._
+import mdoc.js.interfaces.*
 import java.util.ServiceLoader
 import mdoc.js.interfaces.ModuleType.CommonJSModule
 import mdoc.js.interfaces.ModuleType.ESModule
@@ -39,7 +39,7 @@ class JsModifier extends mdoc.PreModifier {
   var classpathHash: Int = 0
   var reporter: mdoc.Reporter = new ConsoleReporter(System.out)
   var gensym = new Gensym()
-  import mdoc.js.{interfaces => i}
+  import mdoc.js.interfaces as i
 
   implicit val ordering: Ordering[LogLevel] = Ordering.by[LogLevel, Int](_.getOrder)
 

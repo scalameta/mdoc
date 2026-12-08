@@ -8,7 +8,7 @@ import metaconfig.ConfError
 import metaconfig.generic.Surface
 import scala.meta.inputs.Input
 import scala.meta.io.AbsolutePath
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 import scala.meta.io.RelativePath
 import mdoc.internal.cli.InputFile
 

@@ -1,7 +1,7 @@
 package mdoc.internal.pos
 
-import difflib.{DiffUtils => DU}
-import PositionSyntax._
+import difflib.DiffUtils as DU
+import PositionSyntax.*
 
 object DiffUtils {
   def unifiedDiff(

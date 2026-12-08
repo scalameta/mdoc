@@ -18,7 +18,7 @@ import metaconfig.ConfDecoder
 import metaconfig.ConfEncoder
 import metaconfig.ConfError
 import metaconfig.Configured
-import metaconfig.annotation._
+import metaconfig.annotation.*
 import metaconfig.generic
 import metaconfig.generic.Surface
 import org.typelevel.paiges.Doc
@@ -30,7 +30,7 @@ import mdoc.StringModifier
 import mdoc.Variable
 import mdoc.Reporter
 import mdoc.internal.markdown.{GitHubIdGenerator, ReplVariablePrinter}
-import mdoc.internal.cli.CliEnrichments._
+import mdoc.internal.cli.CliEnrichments.*
 import pprint.TPrint
 import pprint.TPrintColors
 

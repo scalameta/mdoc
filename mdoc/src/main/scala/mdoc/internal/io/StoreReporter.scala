@@ -1,12 +1,12 @@
 package mdoc.internal.io
 
-import scala.meta._
+import scala.meta.*
 import scala.collection.mutable
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
 import mdoc.interfaces.DiagnosticSeverity
 import mdoc.document.RangePosition
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 
 class StoreReporter() extends ConsoleReporter(System.out) {
   val diagnostics: mutable.LinkedHashSet[Diagnostic] =

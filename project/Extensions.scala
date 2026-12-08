@@ -94,34 +94,34 @@ object Extensions {
     if (skip) Seq(bspEnabled := false) else Nil
   }
 
-  private val allScalaAxes = CrossVersionAxes.abi(allScalaVersions *)
+  private val allScalaAxes = CrossVersionAxes.abi(allScalaVersions*)
 
   implicit class MatrixExtensions(private val self: Matrix) extends AnyVal {
     private def rows(platform: PlatformAxis, axes: CrossVersionAxes)(ss: String => Def.SettingsDefinition): Matrix =
       self.addPlatformsBy(platform)(axes)((_, sv) =>
-        _.settings(ss(sv.scalaVersion)).settings(ideSkip(platform, sv.scalaVersion) *)
+        _.settings(ss(sv.scalaVersion)).settings(ideSkip(platform, sv.scalaVersion)*)
       )
 
     // projectMatrix names a row after the val it is assigned to, so it arrives as the receiver
     def jvmRows(versions: Iterable[String])(ss: String => Def.SettingsDefinition): Matrix =
-      rows(VirtualAxis.jvm, CrossVersionAxes.abi(versions.toSeq *))(ss)
+      rows(VirtualAxis.jvm, CrossVersionAxes.abi(versions.toSeq*))(ss)
 
     // one row per published version
     def crossJvm(ss: Def.SettingsDefinition*): Matrix =
-      rows(VirtualAxis.jvm, allScalaAxes)(_ => Def.settings(ss *))
+      rows(VirtualAxis.jvm, allScalaAxes)(_ => Def.settings(ss*))
 
     def crossJs(ss: Def.SettingsDefinition*): Matrix =
-      rows(VirtualAxis.js, allScalaAxes)(_ => Def.settings(ss *))
+      rows(VirtualAxis.js, allScalaAxes)(_ => Def.settings(ss*))
 
     def crossNative(ss: Def.SettingsDefinition*): Matrix =
-      rows(VirtualAxis.native, allScalaAxes)(_ => Def.settings(ss *))
+      rows(VirtualAxis.native, allScalaAxes)(_ => Def.settings(ss*))
 
     // the next Scala is tested, never published
     def jvmScala3Next(ss: Def.SettingsDefinition*): Matrix =
-      rows(VirtualAxis.jvm, CrossVersionAxes.partial(scala3next))(_ => Def.settings(unpublished ++ ss *))
+      rows(VirtualAxis.jvm, CrossVersionAxes.partial(scala3next))(_ => Def.settings(unpublished ++ ss*))
 
     // a row per published version, and one for the next Scala
-    def allJvm(ss: Def.SettingsDefinition*): Matrix = self.crossJvm(ss *).jvmScala3Next(ss *)
+    def allJvm(ss: Def.SettingsDefinition*): Matrix = self.crossJvm(ss*).jvmScala3Next(ss*)
 
     // the same rows, where each one is configured from its own version
     def allJvmRows(ss: String => Def.SettingsDefinition): Matrix =

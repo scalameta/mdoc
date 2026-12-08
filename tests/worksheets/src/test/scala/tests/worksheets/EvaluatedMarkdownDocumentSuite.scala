@@ -3,7 +3,7 @@ package tests.interface
 import mdoc.interfaces.DiagnosticSeverity
 import mdoc.interfaces.Mdoc
 import mdoc.internal.CompatClassloader
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import munit.Location
 import munit.TestOptions
 import tests.BaseSuite
@@ -11,7 +11,7 @@ import tests.markdown.Compat
 
 import java.lang.StringBuilder
 import java.nio.file.Paths
-import java.{util => ju}
+import java.util as ju
 import scala.meta.inputs.Input
 import scala.meta.inputs.Position
 

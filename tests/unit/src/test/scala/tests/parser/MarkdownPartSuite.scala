@@ -2,7 +2,7 @@ package tests.parser
 
 import munit.{FunSuite, Location}
 
-import mdoc.parser._
+import mdoc.parser.*
 
 class MarkdownPartSuite extends tests.BaseSuite {
   private val parserSettings = new ParserSettings {

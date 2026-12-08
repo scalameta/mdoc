@@ -12,7 +12,7 @@ import mdoc.internal.markdown.Markdown
 import mdoc.internal.markdown.DocumentLinks
 import mdoc.internal.markdown.GitHubIdGenerator
 import mdoc.internal.markdown.LinkHygiene
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import mdoc.internal.markdown.MarkdownFile
 import mdoc.internal.cli.InputFile
 

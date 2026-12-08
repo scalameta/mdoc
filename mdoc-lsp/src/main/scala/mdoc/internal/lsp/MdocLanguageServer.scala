@@ -16,7 +16,7 @@ import mdoc.internal.cli.MdocProperties
 import mdoc.internal.cli.Settings
 import mdoc.internal.livereload.TableOfContents
 import mdoc.internal.livereload.UndertowLiveReload
-import mdoc.internal.lsp.MdocEnrichments._
+import mdoc.internal.lsp.MdocEnrichments.*
 import mdoc.internal.markdown.Markdown
 import org.eclipse.lsp4j.DidChangeConfigurationParams
 import org.eclipse.lsp4j.DidChangeTextDocumentParams

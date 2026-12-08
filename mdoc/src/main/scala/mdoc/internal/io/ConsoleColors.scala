@@ -1,7 +1,7 @@
 package mdoc.internal.io
 
 import fansi.Attrs
-import fansi.Color._
+import fansi.Color.*
 
 case class ConsoleColors(
     green: Attrs = Green,

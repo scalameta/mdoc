@@ -14,8 +14,8 @@ import mdoc.internal.markdown.MarkdownBuilder
 import scala.meta.inputs.Input
 import scala.meta.internal.io.PathIO
 import scala.meta.io.AbsolutePath
-import tests.markdown.StringSyntax._
-import mdoc.internal.pos.PositionSyntax._
+import tests.markdown.StringSyntax.*
+import mdoc.internal.pos.PositionSyntax.*
 import scala.meta.io.RelativePath
 import munit.TestOptions
 import mdoc.internal.cli.InputFile

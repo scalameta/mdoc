@@ -4,7 +4,7 @@ import scala.meta.inputs.Input
 import scala.meta.inputs.Position
 import mdoc.Reporter
 import mdoc.internal.cli.Settings
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 
 object VariableRegex {
 

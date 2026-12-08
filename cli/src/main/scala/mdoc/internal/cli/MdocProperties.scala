@@ -2,7 +2,7 @@ package mdoc.internal.cli
 
 import java.nio.file.Files
 import java.util.Properties
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 import scala.meta.io.AbsolutePath
 import java.io.File
 

@@ -9,24 +9,24 @@ import java.nio.file.Path
 import java.nio.file.Paths
 import mdoc.Reporter
 import mdoc.document.Document
-import mdoc.document._
+import mdoc.document.*
 import mdoc.internal.document.MdocNonFatal
 import mdoc.internal.pos.PositionSyntax
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import mdoc.internal.pos.TokenEditDistance
 import scala.collection.Seq
-import scala.meta._
+import scala.meta.*
 import scala.meta.inputs.Input
 import scala.meta.inputs.Position
 import scala.reflect.internal.util.AbstractFileClassLoader
 import scala.reflect.internal.util.BatchSourceFile
-import scala.reflect.internal.util.{Position => GPosition}
+import scala.reflect.internal.util.Position as GPosition
 import scala.tools.nsc.Global
 import scala.tools.nsc.Settings
 import scala.tools.nsc.io.AbstractFile
 import scala.tools.nsc.io.VirtualDirectory
 import scala.annotation.implicitNotFound
-import mdoc.internal.worksheets.Compat._
+import mdoc.internal.worksheets.Compat.*
 
 class MarkdownCompiler(
     classpath: String,
@@ -120,7 +120,7 @@ class MarkdownCompiler(
       className: String,
       fileImports: List[FileImport],
       retry: Int = 0
-  ): Option[Class[_]] = {
+  ): Option[Class[?]] = {
     reset()
     compileSources(input, vreporter, edit, fileImports)
     if (!sreporter.hasErrors) {
@@ -219,7 +219,7 @@ class MarkdownCompiler(
       mpos: Position,
       message: String
   ): Unit = {
-    import sreporter._
+    import sreporter.*
     if (severity == sreporter.ERROR)
       vreporter.error(mpos, message)
     else if (severity == sreporter.WARNING)
