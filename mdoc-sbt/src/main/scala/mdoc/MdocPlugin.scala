@@ -106,7 +106,7 @@ object MdocPlugin extends AutoPlugin with MdocPluginCompat {
           parsed
         ).flatten.mkString(" ")
         Def.taskDyn {
-          (Compile / runMain).toTask(s" mdoc.SbtMain $args")
+          (Compile / fgRunMain).toTask(s" mdoc.SbtMain $args")
         }
       }.evaluated,
       dependencyOverrides ++= List(
