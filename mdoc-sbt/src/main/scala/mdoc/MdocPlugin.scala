@@ -1,8 +1,8 @@
 package mdoc
 
 import java.io.File
-import sbt.Keys._
-import sbt.{_, given}
+import sbt.Keys.*
+import sbt.{*, given}
 import scala.collection.mutable.ListBuffer
 import xsbti.FileConverter
 import xsbti.VirtualFileRef
@@ -65,7 +65,7 @@ object MdocPlugin extends AutoPlugin with MdocPluginCompat {
     settingKey[List[(String, String)]](
       "Additional site variables that are added by mdoc plugins. Not intended for public use."
     )
-  import autoImport._
+  import autoImport.*
 
   lazy val validateSettings = Def.task[Unit] {
     val in = mdocIn.value.toPath

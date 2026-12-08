@@ -19,7 +19,7 @@ import mdoc.Reporter
 import mdoc.internal.cli.Context
 import mdoc.internal.cli.InputFile
 import mdoc.internal.cli.Settings
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import scala.language.dynamics
 import scala.meta.inputs.Input
 import scala.meta.io.AbsolutePath

@@ -9,7 +9,7 @@ trait StatementMacro {
 object Macros {
 
   def text[T: c.WeakTypeTag](c: Compat.Context)(v: c.Expr[T]): c.Expr[SourceStatement[T]] = {
-    import c.universe._
+    import c.universe.*
     val fileContent = new String(v.tree.pos.source.content)
     val start = v.tree.collect { case treeVal =>
       treeVal.pos match {

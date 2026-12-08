@@ -1,6 +1,6 @@
 package tests.js
 
-import java.nio.file._
+import java.nio.file.*
 
 object JsTests {
   // MdocPlugin writes these for the unit-js rows; see mdocPropertiesPrefix in build.sbt

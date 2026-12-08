@@ -2,7 +2,7 @@ package mdoc.internal.markdown
 
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
-import scala.meta._
+import scala.meta.*
 import scala.meta.inputs.Position
 import Instrumenter.position
 import mdoc.internal.markdown.Instrumenter.Binders
@@ -172,7 +172,7 @@ object Instrumenter {
   }
 
   def stringLiteral(string: String): String = {
-    import scala.meta.internal.prettyprinters._
+    import scala.meta.internal.prettyprinters.*
     DoubleQuotes(string)
   }
 

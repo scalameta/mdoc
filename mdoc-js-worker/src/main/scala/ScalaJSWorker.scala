@@ -1,6 +1,6 @@
 package mdoc.js.worker;
 
-import mdoc.js.interfaces._
+import mdoc.js.interfaces.*
 import java.nio.file.Path
 import org.scalajs.ir
 import org.scalajs.linker.MemOutputDirectory
@@ -8,13 +8,13 @@ import scala.concurrent.ExecutionContext.Implicits.global
 import org.scalajs.linker.StandardImpl
 import org.scalajs.linker.interface.StandardConfig
 import org.scalajs.linker.interface.ModuleKind
-import ModuleType._
+import ModuleType.*
 import org.scalajs.linker.PathIRContainer
 import org.scalajs.linker.interface.IRFile
 import scala.annotation.nowarn
 import scala.concurrent.Await
 import scala.concurrent.duration.Duration
-import java.{util => ju}
+import java.util as ju
 import org.scalajs.logging.Logger
 import org.scalajs.logging.Level
 import org.scalajs.linker.standard.MemIRFileImpl

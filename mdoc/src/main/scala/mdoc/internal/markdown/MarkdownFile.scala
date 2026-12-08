@@ -7,7 +7,7 @@ import scala.collection.mutable
 import scala.meta.io.RelativePath
 
 import mdoc.internal.cli.InputFile
-import mdoc.parser._
+import mdoc.parser.*
 
 final case class MarkdownFile(input: Input, file: InputFile, parts: List[MarkdownPart]) {
   private val appends = mutable.ListBuffer.empty[String]

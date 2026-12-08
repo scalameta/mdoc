@@ -2,7 +2,7 @@ package mdoc.docs
 
 import mdoc.Reporter
 import mdoc.StringModifier
-import mdoc.MdocPlugin.autoImport._
+import mdoc.MdocPlugin.autoImport.*
 import scala.meta.inputs.Input
 
 class SbtModifier extends StringModifier {

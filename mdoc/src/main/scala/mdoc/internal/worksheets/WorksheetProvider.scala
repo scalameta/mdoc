@@ -11,11 +11,11 @@ import mdoc.internal.markdown.Instrumenter
 import mdoc.internal.markdown.MarkdownBuilder
 import mdoc.internal.markdown.Modifier
 import mdoc.internal.markdown.SectionInput
-import mdoc.internal.pos.PositionSyntax._
-import mdoc.{interfaces => i}
+import mdoc.internal.pos.PositionSyntax.*
+import mdoc.interfaces as i
 
-import java.{util => ju}
-import scala.meta._
+import java.util as ju
+import scala.meta.*
 
 class WorksheetProvider(settings: Settings) {
 

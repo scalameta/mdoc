@@ -1,9 +1,9 @@
 package mdoc.internal.markdown
 
-import scala.meta._
+import scala.meta.*
 import mdoc.internal.pos.TokenEditDistance
-import mdoc.internal.cli.{Context => MContext}
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.cli.Context as MContext
+import mdoc.internal.pos.PositionSyntax.*
 
 case class SectionInput(input: Input, source: ParsedSource, mod: Modifier)
 

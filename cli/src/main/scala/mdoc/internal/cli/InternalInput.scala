@@ -1,7 +1,7 @@
 package mdoc.internal.cli
 
 import scala.collection.mutable
-import scala.meta.inputs._
+import scala.meta.inputs.*
 
 // Copied over from scalameta/scalameta
 abstract class InternalInput(input: Input) {

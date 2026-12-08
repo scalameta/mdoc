@@ -8,14 +8,14 @@ import mdoc.internal.io.ConsoleReporter
 import mdoc.internal.markdown.MarkdownCompiler
 import mdoc.internal.markdown.Modifier
 import mdoc.internal.markdown.EvaluatedMarkdownDocument
-import mdoc.internal.pos.PositionSyntax._
-import mdoc.internal.worksheets.Compat._
-import mdoc.{interfaces => i}
+import mdoc.internal.pos.PositionSyntax.*
+import mdoc.internal.worksheets.Compat.*
+import mdoc.interfaces as i
 
 import java.io.File
 import java.io.PrintStream
 import java.nio.file.Path
-import java.{util => ju}
+import java.util as ju
 import scala.meta.inputs.Input
 import scala.meta.internal.io.PathIO
 import mdoc.internal.markdown.Markdown

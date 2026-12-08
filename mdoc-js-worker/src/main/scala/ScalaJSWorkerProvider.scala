@@ -1,12 +1,12 @@
 package mdoc.js.worker;
 
-import mdoc.js.{interfaces => i}
+import mdoc.js.interfaces as i
 
-import org.scalajs.{logging => sjslogging}
+import org.scalajs.logging as sjslogging
 
 class ScalaJSWorkerProvider extends i.ScalajsWorkerProvider {
   def mapping(level: sjslogging.Level): i.LogLevel = {
-    import i.LogLevel._
+    import i.LogLevel.*
     import sjslogging.Level
 
     level match {

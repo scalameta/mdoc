@@ -1,7 +1,7 @@
 package mdoc.internal.markdown
 
 import mdoc.StringModifier
-import mdoc.internal.markdown.Mod._
+import mdoc.internal.markdown.Mod.*
 
 /** A mdoc code fence modifier.
   *

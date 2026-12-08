@@ -2,12 +2,12 @@ package mdoc.internal.markdown
 
 import mdoc.Reporter
 import mdoc.document.Document
-import mdoc.document._
-import scala.meta._
+import mdoc.document.*
+import scala.meta.*
 import scala.meta.inputs.Input
 import scala.meta.inputs.Position
 import scala.util.Try
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import mdoc.internal.document.DocumentBuilder
 import mdoc.internal.document.MdocNonFatal
 import mdoc.internal.CompatClassloader

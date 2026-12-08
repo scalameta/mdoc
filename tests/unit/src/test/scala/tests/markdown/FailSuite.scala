@@ -1,6 +1,6 @@
 package tests.markdown
 
-import tests.markdown.StringSyntax._
+import tests.markdown.StringSyntax.*
 
 class FailSuite extends BaseMarkdownSuite {
 

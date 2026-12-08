@@ -2,7 +2,7 @@ package mdoc.internal
 
 import java.net.URLClassLoader
 import java.net.URL
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 
 object CompatClassloader {
 

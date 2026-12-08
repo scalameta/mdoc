@@ -2,7 +2,7 @@ package tests.js
 
 import mdoc.internal.cli.Settings
 import scala.meta.io.Classpath
-import tests.markdown.StringSyntax._
+import tests.markdown.StringSyntax.*
 import tests.markdown.BaseMarkdownSuite
 import tests.js.JsTests.suffix
 import tests.markdown.Compat

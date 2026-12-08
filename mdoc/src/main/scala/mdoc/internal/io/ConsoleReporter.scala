@@ -4,7 +4,7 @@ import coursierapi.Logger
 import fansi.ErrorMode
 import fansi.Str
 import mdoc.Reporter
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 
 import java.io.PrintStream
 import java.util.concurrent.atomic.AtomicBoolean
@@ -15,7 +15,7 @@ class ConsoleReporter(
     colors: ConsoleColors = ConsoleColors()
 ) extends Reporter {
 
-  import colors._
+  import colors.*
 
   def formatMessage(pos: Position, severity: String, message: String): String =
     pos.formatMessage("", message)

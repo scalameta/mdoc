@@ -1,6 +1,6 @@
 package mdoc.internal.markdown
 
-import scala.meta._
+import scala.meta.*
 import mdoc.PostModifierContext
 import mdoc.PostProcessContext
 import mdoc.PreModifierContext
@@ -9,8 +9,8 @@ import scala.util.control.NonFatal
 import mdoc.internal.cli.Context
 import mdoc.internal.document.MdocExceptions
 import mdoc.internal.document.Printing
-import mdoc.internal.markdown.Modifier._
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.markdown.Modifier.*
+import mdoc.internal.pos.PositionSyntax.*
 import scala.meta.io.RelativePath
 import coursierapi.error.CoursierError
 import coursierapi.error.MultipleResolutionError

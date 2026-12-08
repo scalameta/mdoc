@@ -12,7 +12,7 @@ import java.util.concurrent.ExecutorService
 import org.slf4j.Logger
 import org.slf4j.helpers.NOPLogger
 import scala.meta.io.AbsolutePath
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 
 final class MdocFileListener(
     executor: ExecutorService,

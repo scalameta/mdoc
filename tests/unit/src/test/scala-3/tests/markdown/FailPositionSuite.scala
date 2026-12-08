@@ -1,6 +1,6 @@
 package tests.markdown
 
-import tests.markdown.StringSyntax._
+import tests.markdown.StringSyntax.*
 import tests.markdown.Compat
 
 class FailPositionSuite extends BaseMarkdownSuite {

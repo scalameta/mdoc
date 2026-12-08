@@ -5,13 +5,13 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.SimpleFileVisitor
 import java.nio.file.attribute.BasicFileAttributes
-import sbt._
-import sbt.Keys._
+import sbt.*
+import sbt.Keys.*
 import sbt.plugins.JvmPlugin
 import sbtdocusaurus.internal.Relativize
 import scala.sys.process.Process
 import scala.sys.process.ProcessBuilder
-import mdoc.MdocPlugin.{autoImport => m}
+import mdoc.MdocPlugin.autoImport as m
 import scala.util.Try
 
 object DocusaurusPlugin extends AutoPlugin with MdocPluginCompat {
@@ -49,7 +49,7 @@ object DocusaurusPlugin extends AutoPlugin with MdocPluginCompat {
     }
 
   }
-  import autoImport._
+  import autoImport.*
   def website: Def.Initialize[File] =
     Def.setting {
       (ThisBuild / baseDirectory).value / "website"
@@ -73,7 +73,7 @@ object DocusaurusPlugin extends AutoPlugin with MdocPluginCompat {
   def gitUser(): String =
     sys.env.getOrElse(
       "GIT_USER", {
-        import scala.sys.process._
+        import scala.sys.process.*
         Try("git config user.email".!!.trim)
           .getOrElse("docusaurus@scalameta.org")
       }

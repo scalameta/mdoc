@@ -1,7 +1,7 @@
 package mdoc
 
-import sbt._
-import sbt.Keys._
+import sbt.*
+import sbt.Keys.*
 
 trait MdocPluginCompat {
   protected final def getClasspathFiles(

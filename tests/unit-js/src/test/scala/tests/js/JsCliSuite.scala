@@ -4,7 +4,7 @@ import mdoc.internal.cli.MdocProperties
 import mdoc.internal.cli.Settings
 import tests.cli.BaseCliSuite
 import tests.js.JsTests.suffix
-import tests.markdown.StringSyntax._
+import tests.markdown.StringSyntax.*
 
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream

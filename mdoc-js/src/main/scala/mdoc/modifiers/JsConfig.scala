@@ -3,14 +3,14 @@ package mdoc.modifiers
 import java.io.{FileInputStream, InputStreamReader, BufferedReader, IOException}
 import mdoc.OnLoadContext
 import mdoc.PostProcessContext
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import mdoc.modifiers.ImportMapJsonIr.ImportMap
-import mdoc.js.interfaces._
+import mdoc.js.interfaces.*
 import scala.meta.internal.io.PathIO
 import scala.meta.io.AbsolutePath
 import scala.meta.io.Classpath
 import scala.collection.immutable.HashMap
-import com.github.plokhotnyuk.jsoniter_scala.{core => jsoniter}
+import com.github.plokhotnyuk.jsoniter_scala.core as jsoniter
 
 case class JsConfig(
     moduleKind: ModuleType = ModuleType.NoModule,

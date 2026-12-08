@@ -1,13 +1,13 @@
 package mdoc.internal.markdown
 
-import com.virtuslab.{using_directives => using}
+import com.virtuslab.using_directives as using
 import mdoc.Reporter
 
 import scala.meta.inputs.Input
 
 class UsingReporter(input: Input, reporter: Reporter) extends using.reporter.Reporter {
 
-  import MagicImports._
+  import MagicImports.*
   override def error(msg: String): Unit = {
     reporter.error(msg)
   }

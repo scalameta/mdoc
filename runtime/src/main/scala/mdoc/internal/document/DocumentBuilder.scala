@@ -2,7 +2,7 @@ package mdoc.internal.document
 
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
-import mdoc.document._
+import mdoc.document.*
 import mdoc.internal.document.Compat.TPrint
 import scala.collection.mutable.ArrayBuffer
 import scala.language.experimental.macros

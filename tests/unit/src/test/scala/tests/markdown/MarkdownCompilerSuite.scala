@@ -1,7 +1,7 @@
 package tests.markdown
 
 import munit.FunSuite
-import scala.meta._
+import scala.meta.*
 import mdoc.internal.io.ConsoleReporter
 import mdoc.internal.markdown.MarkdownBuilder
 import mdoc.internal.markdown.Renderer

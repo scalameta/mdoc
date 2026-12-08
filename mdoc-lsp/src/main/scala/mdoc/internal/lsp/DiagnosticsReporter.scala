@@ -3,16 +3,16 @@ package mdoc.internal.lsp
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicInteger
-import java.{util => jutil}
+import java.util as jutil
 import mdoc.Reporter
-import mdoc.internal.lsp.MdocEnrichments._
+import mdoc.internal.lsp.MdocEnrichments.*
 import org.eclipse.lsp4j.Diagnostic
 import org.eclipse.lsp4j.DiagnosticSeverity
 import org.eclipse.lsp4j.MessageParams
 import org.eclipse.lsp4j.MessageType
 import org.eclipse.lsp4j.PublishDiagnosticsParams
-import org.eclipse.{lsp4j => l}
-import scala.collection.JavaConverters._
+import org.eclipse.lsp4j as l
+import scala.collection.JavaConverters.*
 import scala.meta.inputs.Position
 import scala.meta.io.AbsolutePath
 

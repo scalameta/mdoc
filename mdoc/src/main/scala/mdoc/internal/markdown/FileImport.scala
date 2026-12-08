@@ -4,7 +4,7 @@ import scala.meta.io.AbsolutePath
 import java.nio.file.Path
 import scala.meta.Name
 import scala.meta.inputs.Input
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import scala.meta.Importee
 import scala.meta.Term
 import mdoc.Reporter
@@ -15,7 +15,7 @@ import scala.meta.inputs.Position
 import mdoc.internal.pos.TokenEditDistance
 import scala.meta.Import
 import mdoc.interfaces.ImportedScriptFile
-import scala.meta._
+import scala.meta.*
 
 final case class FileImport(
     path: AbsolutePath,

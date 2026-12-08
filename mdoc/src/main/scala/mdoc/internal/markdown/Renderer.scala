@@ -12,12 +12,12 @@ import mdoc.internal.cli.Settings
 import mdoc.internal.document.FailSection
 import mdoc.internal.document.MdocExceptions
 import mdoc.internal.document.Printing
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import mdoc.internal.pos.TokenEditDistance
 
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
-import scala.meta._
+import scala.meta.*
 import scala.meta.inputs.Position
 import mdoc.internal.markdown.Mod.Width
 import mdoc.internal.markdown.Mod.Height

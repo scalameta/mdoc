@@ -3,7 +3,7 @@ package tests
 import munit.FunSuite
 import munit.Location
 import munit.diff.DiffOptions
-import scala.concurrent.duration._
+import scala.concurrent.duration.*
 import tests.markdown.Compat
 
 class BaseSuite extends FunSuite {

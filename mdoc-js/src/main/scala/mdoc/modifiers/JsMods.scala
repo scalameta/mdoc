@@ -1,7 +1,7 @@
 package mdoc.modifiers
 
 import mdoc.Reporter
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 import scala.annotation.tailrec
 import scala.meta.inputs.Input
 import mdoc.parser.Text

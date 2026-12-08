@@ -11,7 +11,7 @@ import coursierapi.ResolutionParams
 import coursierapi.Cache
 import coursierapi.Logger
 import scala.collection.immutable.Nil
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 
 object Dependencies {
   def newCompiler(
@@ -20,8 +20,8 @@ object Dependencies {
   ): MarkdownCompiler = {
     val jars = coursierapi.Fetch
       .create()
-      .addDependencies(instrumented.dependencies.toSeq *)
-      .addRepositories(instrumented.repositories *)
+      .addDependencies(instrumented.dependencies.toSeq*)
+      .addRepositories(instrumented.repositories*)
       .withCache(Cache.create().withLogger(settings.coursierLogger))
       .fetch()
       .asScala

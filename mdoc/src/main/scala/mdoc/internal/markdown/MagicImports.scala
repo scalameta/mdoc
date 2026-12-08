@@ -1,15 +1,15 @@
 package mdoc.internal.markdown
 
 import com.virtuslab.using_directives.UsingDirectivesProcessor
-import com.virtuslab.using_directives.custom.utils.ast._
-import com.virtuslab.{using_directives => using}
+import com.virtuslab.using_directives.custom.utils.ast.*
+import com.virtuslab.using_directives as using
 import mdoc.Reporter
 import mdoc.internal.cli.InputFile
 import mdoc.internal.cli.Settings
-import mdoc.internal.pos.PositionSyntax._
+import mdoc.internal.pos.PositionSyntax.*
 
 import scala.collection.mutable
-import scala.meta._
+import scala.meta.*
 import scala.meta.io.AbsolutePath
 import scala.util.control.NonFatal
 
@@ -17,7 +17,7 @@ case class MagicImport(value: String, pos: Position)
 
 class MagicImports(settings: Settings, reporter: Reporter, file: InputFile) {
 
-  import MagicImports._
+  import MagicImports.*
 
   val scalacOptions = mutable.ListBuffer.empty[MagicImport]
   val dependencies = mutable.ListBuffer.empty[MagicImport]

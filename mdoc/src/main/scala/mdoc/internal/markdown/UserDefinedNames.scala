@@ -1,6 +1,6 @@
 package mdoc.internal.markdown
 
-import scala.meta._
+import scala.meta.*
 
 object UserDefinedNames {
   def apply(sections: List[SectionInput]): Set[String] = {

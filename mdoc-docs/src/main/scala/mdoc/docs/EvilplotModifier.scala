@@ -3,7 +3,7 @@ package mdoc.docs
 import com.cibo.evilplot.geometry.Drawable
 import java.nio.file.Files
 import java.nio.file.Paths
-import mdoc._
+import mdoc.*
 import scala.meta.inputs.Position
 
 class EvilplotModifier extends PostModifier {
