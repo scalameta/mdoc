@@ -7,6 +7,7 @@ import mdoc.parser.*
 class MarkdownPartSuite extends tests.BaseSuite {
   private val parserSettings = new ParserSettings {
     val allowCodeFenceIndented: Boolean = true
+    val allowCodeFenceBlockquote: Boolean = false
   }
 
   def checkParse(name: String, original: String, expected: MarkdownPart*)(implicit
