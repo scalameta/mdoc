@@ -135,6 +135,8 @@ case class Settings(
     cwd: AbsolutePath,
     @Description("Allow indented code fence blocks")
     allowCodeFenceIndented: Boolean = false,
+    @Description("Allow code fence blocks nested in a blockquote")
+    allowCodeFenceBlockquote: Boolean = false,
     @Hidden()
     stringModifiers: List[StringModifier] = StringModifier.default(),
     @Hidden()

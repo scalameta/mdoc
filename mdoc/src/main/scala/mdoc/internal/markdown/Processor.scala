@@ -265,10 +265,51 @@ class Processor(implicit ctx: Context) {
     toReplace.newPart = Some(text)
   }
 
+  /* The input that a fence is sliced from for compilation. A fence in a
+   * blockquote carries the `> ` marker on every line. The parser removes it
+   * from CodeFence.body, but Input.Slice reads the original text, so the marker
+   * would reach the Scala compiler. Replace the marker `>` with a space inside
+   * blockquote-fence bodies. The copy keeps the length and the path of the
+   * original, so Input.Slice and toUnslicedPosition still map error positions,
+   * and a leading space is valid Scala. Only the marker columns change, so a `>`
+   * that a line uses as a Scala operator stays. doc.input is left as it is, so
+   * the output keeps the marker. */
+  private def blockquoteCompileInput(doc: MarkdownFile): Input = {
+    val text = doc.input.text
+    val chars = text.toCharArray
+    var changed = false
+    doc.parts.foreach {
+      case fence: CodeFence if fence.isBlockquote =>
+        val indent = fence.indent
+        var i = fence.body.posBeg
+        val end = math.min(fence.body.posEnd, chars.length)
+        var col = 0
+        while (i < end) {
+          val c = chars(i)
+          if (c == '\n' || c == '\r') col = 0
+          else {
+            if (col < indent && c == '>') {
+              chars(i) = ' '
+              changed = true
+            }
+            col += 1
+          }
+          i += 1
+        }
+      case _ =>
+    }
+    if (!changed) doc.input
+    else
+      doc.input match {
+        case Input.VirtualFile(path, _) => Input.VirtualFile(path, new String(chars))
+        case _ => Input.String(new String(chars))
+      }
+  }
+
   def collectFenceInputs(
       doc: MarkdownFile
   ): (List[ScalaFenceInput], List[StringFenceInput], List[PreFenceInput]) = {
-    val InterestingCodeFence = new FenceInput(ctx, doc.input)
+    val InterestingCodeFence = new FenceInput(ctx, blockquoteCompileInput(doc))
     val inputs = List.newBuilder[ScalaFenceInput]
     val strings = List.newBuilder[StringFenceInput]
     val pres = List.newBuilder[PreFenceInput]

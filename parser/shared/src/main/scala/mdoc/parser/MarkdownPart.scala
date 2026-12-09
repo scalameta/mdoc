@@ -57,7 +57,13 @@ object MarkdownPart {
         state match {
           case State.Text =>
             val start = line.indexOf("```")
-            if (start == 0 || (start > 0 && settings.allowCodeFenceIndented)) {
+            // A blockquote marker is a container prefix, not indentation.
+            val blockquoteFence =
+              start > 0 && settings.allowCodeFenceBlockquote && {
+                val prefix = line.substring(0, start)
+                prefix.contains('>') && prefix.forall(c => c == '>' || c.isWhitespace)
+              }
+            if (start == 0 || (start > 0 && settings.allowCodeFenceIndented) || blockquoteFence) {
               val fence = line.substring(start)
               val backticks = fence.takeWhile(_ == '`')
               val info = fence.substring(backticks.length())
@@ -67,9 +73,10 @@ object MarkdownPart {
             }
           case s: State.CodeFence =>
             val start = line.indexOf(s.backticks)
+            // Check only the fence, not a blockquote marker that may precede it.
             if (
               start == s.indent &&
-              line.forall(ch => ch == '`' || ch.isWhitespace)
+              line.substring(start).forall(ch => ch == '`' || ch.isWhitespace)
             ) {
               parts += newCodeFence(s, curr, end)
               state = State.Text
@@ -101,10 +108,25 @@ sealed abstract class MarkdownPart {
       case Text(value) =>
         out.append(value)
       case fence: CodeFence =>
-        val indentation = if (fence.hasBlankTag) fence.tag.value else " " * fence.indent
+        val indentation =
+          if (fence.hasBlankTag || fence.isBlockquote) fence.tag.value
+          else " " * fence.indent
+        /* mdoc compiles a blockquote fence from a copy in which the marker `>`
+         * is a space (see Processor.blockquoteSanitizedInput), and returns the
+         * code with that space on each continuation line. Remove up to `indent`
+         * leading spaces; appendLinesPrefixed then adds the marker again. The
+         * parsed body carries no marker, so only generated code needs this. */
+        def withoutMarkerIndent(code: String): String =
+          if (!fence.isBlockquote) code
+          else
+            code.linesWithSeparators.map { line =>
+              var i = 0
+              while (i < fence.indent && i < line.length && line.charAt(i) == ' ') i += 1
+              line.substring(i)
+            }.mkString
         fence.newPart match {
           case Some(newPart) =>
-            out.appendLinesPrefixed(indentation, newPart)
+            out.appendLinesPrefixed(indentation, withoutMarkerIndent(newPart))
           case None =>
             fence.tag.renderToString(out)
             fence.openBackticks.renderToString(out)
@@ -121,7 +143,7 @@ sealed abstract class MarkdownPart {
               case None =>
                 out.appendLinesPrefixed(indentation, fence.body.value)
               case Some(newBody) =>
-                out.appendLinesPrefixed(indentation, newBody)
+                out.appendLinesPrefixed(indentation, withoutMarkerIndent(newBody))
             }
             out.appendLinesPrefixed(indentation, fence.closeBackticks.value)
         }
@@ -160,6 +182,9 @@ final case class CodeFence(
   var newBody = Option.empty[String]
   def indent: Int = tag.value.length
   def hasBlankTag: Boolean = tag.value.forall(_.isWhitespace)
+  // The tag is a blockquote prefix: `>` and whitespace, with at least one `>`.
+  def isBlockquote: Boolean =
+    tag.value.contains('>') && tag.value.forall(c => c == '>' || c.isWhitespace)
 
   def getMdocMode: Option[String] = {
     val infoStr = info.value

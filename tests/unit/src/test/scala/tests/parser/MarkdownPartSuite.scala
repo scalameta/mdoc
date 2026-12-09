@@ -7,17 +7,30 @@ import mdoc.parser.*
 class MarkdownPartSuite extends tests.BaseSuite {
   private val parserSettings = new ParserSettings {
     val allowCodeFenceIndented: Boolean = true
+    val allowCodeFenceBlockquote: Boolean = false
+  }
+
+  private val blockquoteSettings = new ParserSettings {
+    val allowCodeFenceIndented: Boolean = false
+    val allowCodeFenceBlockquote: Boolean = true
   }
 
   def checkParse(name: String, original: String, expected: MarkdownPart*)(implicit
       loc: Location
-  ): Unit = {
+  ): Unit =
+    checkParse(name, original, parserSettings, expected.toList)
+
+  def checkParse(
+      name: String,
+      original: String,
+      settings: ParserSettings,
+      expected: List[MarkdownPart]
+  )(implicit loc: Location): Unit = {
     test(name) {
-      val obtained = MarkdownPart.parse(original, parserSettings)
-      val expectedParts = expected.toList
+      val obtained = MarkdownPart.parse(original, settings)
       assertNoDiff(
         pprint.tokenize(obtained).mkString,
-        pprint.tokenize(expectedParts).mkString
+        pprint.tokenize(expected).mkString
       )
       assertEquals(expected.length, obtained.length)
     }
@@ -213,6 +226,44 @@ class MarkdownPartSuite extends tests.BaseSuite {
       |    println(42)
       |    println(52)
       |    ```
+      |""".stripMargin
+  )
+
+  checkParse(
+    "parse. blockquote",
+    """> ```scala mdoc
+      |> println(42)
+      |> ```
+      |
+      |---
+      |""".stripMargin,
+    blockquoteSettings,
+    List(
+      CodeFence(
+        Text("```"),
+        Text("scala mdoc\n"),
+        Text("println(42)"),
+        Text("\n```\n"),
+        Text("> ")
+      ),
+      Text("\n"),
+      Text("---\n")
+    )
+  )
+
+  checkRenderToString(
+    "render. blockquote, multi-line body",
+    CodeFence(
+      Text("```"),
+      Text("scala mdoc\n"),
+      Text("println(42)\nprintln(52)"),
+      Text("\n```\n"),
+      Text("> ")
+    ),
+    """> ```scala mdoc
+      |> println(42)
+      |> println(52)
+      |> ```
       |""".stripMargin
   )
 }
