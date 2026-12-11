@@ -1,4 +1,4 @@
-ThisBuild / scalaVersion := "3.3.9"
+ThisBuild / scalaVersion := "3.3.10-RC1"
 
 enablePlugins(MdocPlugin)
 

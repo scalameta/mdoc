@@ -30,7 +30,7 @@ object Extensions {
 
   def scala212 = "2.12.21"
   def scala213 = "2.13.18"
-  def scala3 = "3.3.9"
+  def scala3 = "3.3.10-RC1"
   def scala3next = "3.8.4"
   def scala3Sbt = "3.9.0"
   def scala2Versions = List(scala212, scala213)
