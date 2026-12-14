@@ -96,6 +96,62 @@ class BlockquoteFenceSuite extends BaseMarkdownSuite {
   )
 
   check(
+    "intro, blank line and leading-dot continuation in a blockquote",
+    """
+      |> Some intro:
+      |> ```scala mdoc
+      |> val list = List(
+      |>     123,
+      |>     456,
+      |>     789
+      |> )
+      |>
+      |> list
+      |> .foreach(println)
+      |> ```
+    """.stripMargin,
+    """
+      |> Some intro:
+      |> ```scala
+      |> val list = List(
+      |>     123,
+      |>     456,
+      |>     789
+      |> )
+      |> // list: List[Int] = List(123, 456, 789)
+      |
+      |> list
+      |> .foreach(println)
+      |> // 123
+      |> // 456
+      |> // 789
+      |> ```
+    """.stripMargin,
+    settings = blockquote
+  )
+
+  check(
+    "blank quoted line written as a bare marker",
+    "\n> ```scala\n> val a = 1\n>\n> val b = 2\n> ```\n",
+    "\n> ```scala\n> val a = 1\n> val b = 2\n> ```\n",
+    settings = blockquote
+  )
+
+  check(
+    "blank quoted line written as a marker and a space",
+    "\n> ```scala\n> val a = 1\n> \n> val b = 2\n> ```\n",
+    "\n> ```scala\n> val a = 1\n\n> val b = 2\n> ```\n",
+    settings = blockquote
+  )
+
+  check(
+    "blank quoted line written as a marker and spaces",
+    "\n> ```scala\n> val a = 1\n>   \n> val b = 2\n> ```\n",
+    "\n> ```scala\n> val a = 1\n>   \n> val b = 2\n> ```\n",
+    settings = blockquote
+  )
+
+  check(
     "blockquote fence off by default",
     """
       |> ```scala mdoc
