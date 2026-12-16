@@ -9,9 +9,10 @@ object MarkdownPart {
     }
 
     private[mdoc] implicit class StringBuilderOps(private val x: StringBuilder) extends AnyVal {
-      def appendLinesPrefixed(prefix: String, text: String): Unit = {
+      def appendLinesPrefixed(prefix: String, text: String, blankPrefix: String = ""): Unit = {
         text.linesWithSeparators foreach { line =>
           if (line.nonEmpty && !line.isNL && !line.startsWith(prefix)) x.append(prefix)
+          else if (blankPrefix.nonEmpty && line.nonEmpty && line.isNL) x.append(blankPrefix)
           x.append(line)
         }
       }
@@ -111,6 +112,10 @@ sealed abstract class MarkdownPart {
         val indentation =
           if (fence.hasBlankTag || fence.isBlockquote) fence.tag.value
           else " " * fence.indent
+        // A blockquote blank line keeps the marker, without its trailing space.
+        val blankIndentation =
+          if (fence.isBlockquote) indentation.replaceAll("\\s+$", "")
+          else ""
         /* mdoc compiles a blockquote fence from a copy in which the marker `>`
          * is a space (see Processor.blockquoteSanitizedInput), and returns the
          * code with that space on each continuation line. Remove up to `indent`
@@ -126,7 +131,7 @@ sealed abstract class MarkdownPart {
             }.mkString
         fence.newPart match {
           case Some(newPart) =>
-            out.appendLinesPrefixed(indentation, withoutMarkerIndent(newPart))
+            out.appendLinesPrefixed(indentation, withoutMarkerIndent(newPart), blankIndentation)
           case None =>
             fence.tag.renderToString(out)
             fence.openBackticks.renderToString(out)
@@ -141,9 +146,9 @@ sealed abstract class MarkdownPart {
             }
             fence.newBody match {
               case None =>
-                out.appendLinesPrefixed(indentation, fence.body.value)
+                out.appendLinesPrefixed(indentation, fence.body.value, blankIndentation)
               case Some(newBody) =>
-                out.appendLinesPrefixed(indentation, withoutMarkerIndent(newBody))
+                out.appendLinesPrefixed(indentation, withoutMarkerIndent(newBody), blankIndentation)
             }
             out.appendLinesPrefixed(indentation, fence.closeBackticks.value)
         }
@@ -155,7 +160,9 @@ final case class Text(value: String) extends MarkdownPart {
   def dropLinePrefix(indent: Int): Text = {
     if (indent > 0) {
       val updatedValue = value.linesWithSeparators.map { line =>
-        if (!line.isNL && line.length >= indent) line.substring(indent) else line
+        // Strip the prefix but never the line separator.
+        val contentLen = line.length - line.reverse.takeWhile(c => c == '\n' || c == '\r').length
+        line.substring(math.min(indent, contentLen))
       }.mkString
       val updatedText = Text(updatedValue)
       updatedText.posBeg = this.posBeg

@@ -119,7 +119,7 @@ class BlockquoteFenceSuite extends BaseMarkdownSuite {
       |>     789
       |> )
       |> // list: List[Int] = List(123, 456, 789)
-      |
+      |>
       |> list
       |> .foreach(println)
       |> // 123
@@ -133,14 +133,14 @@ class BlockquoteFenceSuite extends BaseMarkdownSuite {
   check(
     "blank quoted line written as a bare marker",
     "\n> ```scala\n> val a = 1\n>\n> val b = 2\n> ```\n",
-    "\n> ```scala\n> val a = 1\n> val b = 2\n> ```\n",
+    "\n> ```scala\n> val a = 1\n>\n> val b = 2\n> ```\n",
     settings = blockquote
   )
 
   check(
     "blank quoted line written as a marker and a space",
     "\n> ```scala\n> val a = 1\n> \n> val b = 2\n> ```\n",
-    "\n> ```scala\n> val a = 1\n\n> val b = 2\n> ```\n",
+    "\n> ```scala\n> val a = 1\n>\n> val b = 2\n> ```\n",
     settings = blockquote
   )
 
