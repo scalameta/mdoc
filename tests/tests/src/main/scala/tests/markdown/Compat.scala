@@ -11,6 +11,7 @@ object Compat {
   case object Scala3 extends ScalaVersion
   case object Scala37 extends ScalaVersion
   case object Scala38 extends ScalaVersion
+  case object Scala39 extends ScalaVersion
   case object ScalaNext extends ScalaVersion
   case class Full(ver: String) extends ScalaVersion
   case object All extends ScalaVersion
@@ -26,11 +27,21 @@ object Compat {
       case Scala213 => full.startsWith("2.13")
       case Scala37 => full.startsWith("3.7")
       case Scala38 => full.startsWith("3.8")
+      case Scala39 => full.startsWith("3.9")
       case ScalaNext => binary == "3" && full.split("\\.").drop(1).head.toInt >= 8
       case Scala3 => full.startsWith("3.0") || binary == "3"
       case Full(v) => v == full
       case All => true
     }
+  }
+
+  // a Map past four entries has no order, so the most specific key that matches wins
+  private def specificity(ver: ScalaVersion): Int = ver match {
+    case Full(_) => 0
+    case Scala211 | Scala212 | Scala213 | Scala37 | Scala38 | Scala39 => 1
+    case ScalaNext => 2
+    case Scala2 | Scala3 => 3
+    case All => 4
   }
 
   private def binary: ScalaVersion = {
@@ -63,9 +74,11 @@ object Compat {
       compat: Map[ScalaVersion, String],
       postProcess: Map[ScalaVersion, String => String] = Map.empty
   ): String = {
-    val result = compat
-      .collect { case (key, value) if isCurrent(key) => value }
+    val result = compat.toList
+      .filter { case (key, _) => isCurrent(key) }
+      .sortBy { case (key, _) => specificity(key) }
       .headOption
+      .map(_._2)
       .orElse(compat.get(All))
       .getOrElse(
         if (isCurrent(Scala211))

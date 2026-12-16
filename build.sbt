@@ -15,8 +15,9 @@ addCommandAlias("testAllNonNative", rowsAt("testFull", scala213, parser))
 addCommandAlias("test212", rowsAt("testFull", scala212))
 addCommandAlias("test213", rowsAt("testFull", scala213))
 addCommandAlias("test33", rowsAt("testFull", scala3))
-// the next Scala is tested where the 3.8.4 job tested it
-addCommandAlias("test38", onEach("testFull", scala3next, List(unit, worksheets), Nil))
+// the unpublished Scala 3 rows run only the suites that compile against the compiler
+addCommandAlias("test39", onEach("testFull", scala3LTS, List(unit, worksheets), Nil))
+addCommandAlias("testNext", onEach("testFull", scala3next, List(unit, worksheets), Nil))
 
 def scalajsBinaryVersion = "1"
 def scalajsDom = "2.0.0"
@@ -196,6 +197,10 @@ lazy val cli = projectMatrix.allJvm()
   .settings(
     sharedSettings,
     moduleName := "mdoc-cli",
+    // Scala 3.10 deprecates the ArrowAssoc that metaconfig's derivation macros inline into our code
+    Compile / compile / scalacOptions ++= {
+      if (isScala3.value) List("-Wconf:msg=ArrowAssoc:s") else Nil
+    },
     depCoursierInterfaces,
     libraryDependencies ++= List(
       "com.vladsch.flexmark" % "flexmark-all" % "0.64.8",

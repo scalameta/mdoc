@@ -92,6 +92,20 @@ class AsyncSuite extends BaseMarkdownSuite {
            | at repl.MdocSession$MdocApp.<clinit>(timeout.md:13)
            | at repl.MdocSession$.app(timeout.md:3)
            |""".stripMargin,
+      Compat.Scala39 ->
+        """|error: timeout.md:4:1: Future timed out after [10 milliseconds]
+           |Await.result(Future(Thread.sleep(1000)), Duration("10ms"))
+           |^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           |java.util.concurrent.TimeoutException: Future timed out after [10 milliseconds]
+           | at scala.concurrent.Future$.timeoutError(Future.scala:612)
+           | at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:272)
+           | at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:285)
+           | at scala.concurrent.Await$.result$$anonfun$1(package.scala:216)
+           | at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:67)
+           | at scala.concurrent.Await$.result(package.scala:133)
+           | at repl.MdocSession$MdocApp.<clinit>(timeout.md:13)
+           | at repl.MdocSession$.app(timeout.md:3)
+           |""".stripMargin,
       Compat.Scala3 ->
         """|error: timeout.md:4:1: Future timed out after [10 milliseconds]
            |Await.result(Future(Thread.sleep(1000)), Duration("10ms"))
