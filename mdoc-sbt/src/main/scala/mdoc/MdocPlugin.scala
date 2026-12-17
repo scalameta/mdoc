@@ -200,7 +200,7 @@ object MdocPlugin extends AutoPlugin with MdocPluginCompat {
         props.put("out", mdocOut.value.toString)
         props.put(
           "scalacOptions",
-          resolvePluginPaths(fileConverter.value, (Compile / scalacOptions).value).mkString("\n")
+          resolveVirtualPaths(fileConverter.value, (Compile / scalacOptions).value).mkString("\n")
         )
         val classpath = ListBuffer.empty[File]
         // Can't use fullClasspath.value because it introduces cyclic dependency between
@@ -290,20 +290,22 @@ object MdocPlugin extends AutoPlugin with MdocPluginCompat {
         case _: ClassNotFoundException => Def.setting(None)
       }
     }
-  // sbt 2 states a compiler plugin as ${CSR_CACHE}/..., which scalac cannot open
-  private def resolvePluginPaths(converter: FileConverter, options: Seq[String]): Seq[String] = {
-    val prefix = "-Xplugin:"
-    options.map { option =>
-      val path = option.stripPrefix(prefix)
-      if ((path eq option) || !path.startsWith("${")) option
-      else prefix + converter.toPath(VirtualFileRef.of(path))
+  /* sbt 2 states a path in scalacOptions as `${OUT}/...` or `${CSR_CACHE}/...`, which scalac cannot open.
+   * A path is the whole option, or follows the last `:` of a prefix such as `-Xplugin:`.
+   */
+  private val VirtualPathOption = """([^$]*:)?(\$\{[A-Z_]+\}/.*)""".r
+
+  private def resolveVirtualPaths(converter: FileConverter, options: Seq[String]): Seq[String] =
+    options.map {
+      case VirtualPathOption(prefix, path) =>
+        Option(prefix).getOrElse("") + converter.toPath(VirtualFileRef.of(path))
+      case option => option
     }
-  }
 
   private def mdocCompileOptions(ref: Project): Def.Initialize[Task[CompileOptions]] =
     Def.task {
       CompileOptions(
-        resolvePluginPaths(fileConverter.value, (ref / Compile / scalacOptions).value),
+        resolveVirtualPaths(fileConverter.value, (ref / Compile / scalacOptions).value),
         getClasspathFiles(ref / Compile / fullClasspath).value,
         classloadedSetting(
           ref,
