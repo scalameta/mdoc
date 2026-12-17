@@ -4,6 +4,8 @@
 > check
 > ++3.3.9 mdoc
 > check
+> ++3.9.0 mdoc
+> check
 > ++3.10.2-RC1 mdoc
 > check
 > set mdocIn := (ThisBuild / baseDirectory).value

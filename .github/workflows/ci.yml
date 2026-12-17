@@ -100,7 +100,8 @@ jobs:
           - "test213"
           # Minimal supported version
           - "test33"
-          - "test38"
+          - "test39"
+          - "testNext"
           - "'++3.9.0 plugin/test'"
           - "'++2.12.21 scripted'"
           - "'++3.9.0 scripted'"

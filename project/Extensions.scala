@@ -31,11 +31,14 @@ object Extensions {
   def scala212 = "2.12.21"
   def scala213 = "2.13.18"
   def scala3 = "3.3.9"
-  def scala3next = "3.8.4"
+  def scala3LTS = "3.9.0"
+  def scala3next = "3.10.1"
+  // Scala 3 versions that are tested, never published: one row each
+  def scala3Unpublished = List(scala3LTS, scala3next)
   def scala3Sbt = "3.9.0"
   def scala2Versions = List(scala212, scala213)
   def allScalaVersions = scala2Versions :+ scala3
-  def releasedScalaVersions = allScalaVersions.toSet + scala3next + scala3Sbt
+  def releasedScalaVersions = allScalaVersions.toSet ++ scala3Unpublished + scala3Sbt
 
   val isScala212 = Def.setting {
     VersionNumber(scalaVersion.value).matchesSemVer(SemanticSelector("2.12.x"))
@@ -116,16 +119,18 @@ object Extensions {
     def crossNative(ss: Def.SettingsDefinition*): Matrix =
       rows(VirtualAxis.native, allScalaAxes)(_ => Def.settings(ss*))
 
-    // the next Scala is tested, never published
-    def jvmScala3Next(ss: Def.SettingsDefinition*): Matrix =
-      rows(VirtualAxis.jvm, CrossVersionAxes.partial(scala3next))(_ => Def.settings(unpublished ++ ss*))
+    // a Scala 3 row is told apart from the published one by its partial version, and never published
+    def jvmScala3Unpublished(ss: String => Def.SettingsDefinition): Matrix = scala3Unpublished
+      .foldLeft(self)((m, v) =>
+        MatrixExtensions(m).rows(VirtualAxis.jvm, CrossVersionAxes.partial(v))(_ => Def.settings(unpublished, ss(v)))
+      )
 
-    // a row per published version, and one for the next Scala
-    def allJvm(ss: Def.SettingsDefinition*): Matrix = self.crossJvm(ss*).jvmScala3Next(ss*)
+    // a row per published version, and one per unpublished Scala 3
+    def allJvm(ss: Def.SettingsDefinition*): Matrix = self.crossJvm(ss*).jvmScala3Unpublished(_ => Def.settings(ss*))
 
     // the same rows, where each one is configured from its own version
     def allJvmRows(ss: String => Def.SettingsDefinition): Matrix =
-      jvmScala3Next(ss(scala3next)).jvmRows(allScalaVersions)(ss)
+      jvmScala3Unpublished(ss).jvmRows(allScalaVersions)(ss)
 
     // a row for every platform: JVM with the next Scala, JS and Native
     def crossAll: Matrix = self.allJvm().crossJs().crossNative()

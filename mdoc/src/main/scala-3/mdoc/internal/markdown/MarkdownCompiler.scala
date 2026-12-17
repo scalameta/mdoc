@@ -35,6 +35,7 @@ import dotty.tools.dotc.interfaces.SourcePosition
 import dotty.tools.dotc.ast.Trees.Tree
 import dotty.tools.dotc.ast.tpd
 import dotty.tools.dotc.interfaces.SourceFile as ISourceFile
+import scala.annotation.nowarn
 import dotty.tools.dotc.interfaces.Diagnostic as IDiagnostic
 import dotty.tools.dotc.reporting.*
 import dotty.tools.dotc.parsing.Parsers.Parser
@@ -136,6 +137,8 @@ class MarkdownCompiler(
     SourceFile.virtual(input.filename, new String(input.chars))
   }
 
+  // Scala 3.10 replaces `content` with `textContent`, which the older Scala 3 versions lack
+  @nowarn("cat=deprecation")
   private def toInput(sourceFile: ISourceFile): Input = {
     Input.String(new String(sourceFile.content()))
   }

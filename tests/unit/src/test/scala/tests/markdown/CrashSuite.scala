@@ -38,6 +38,15 @@ class CrashSuite extends BaseMarkdownSuite {
            |//  at repl.MdocSession$MdocApp.$init$$$anonfun$1(basic.md:9)
            |```
     """.stripMargin,
+      Compat.Scala39 ->
+        """|```scala
+           |val x = 1
+           |???
+           |// scala.NotImplementedError: an implementation is missing
+           |//  at scala.Predef$.$qmark$qmark$qmark(Predef.scala:396)
+           |//  at repl.MdocSession$MdocApp.$init$$$anonfun$1(basic.md:9)
+           |```
+    """.stripMargin,
       Compat.ScalaNext ->
         """|```scala
            |val x = 1
@@ -164,6 +173,14 @@ class CrashSuite extends BaseMarkdownSuite {
            |???
            |// scala.NotImplementedError: an implementation is missing
            |//  at scala.Predef$.$qmark$qmark$qmark(Predef.scala:383)
+           |//  at repl.MdocSession$MdocApp.$init$$$anonfun$1(relative.md:8)
+           |```
+    """.stripMargin,
+      Compat.Scala39 ->
+        """|```scala
+           |???
+           |// scala.NotImplementedError: an implementation is missing
+           |//  at scala.Predef$.$qmark$qmark$qmark(Predef.scala:396)
            |//  at repl.MdocSession$MdocApp.$init$$$anonfun$1(relative.md:8)
            |```
     """.stripMargin,
@@ -364,6 +381,15 @@ class CrashSuite extends BaseMarkdownSuite {
            |(new Cat).func
            |// scala.NotImplementedError: an implementation is missing
            |//  at scala.Predef$.$qmark$qmark$qmark(Predef.scala:383)
+           |//  at repl.MdocSession$MdocApp$Cat$1.func(multiple-statements.md:8)
+           |//  at repl.MdocSession$MdocApp.$init$$$anonfun$1(multiple-statements.md:9)
+           |```""".stripMargin,
+      Compat.Scala39 ->
+        """|```scala
+           |class Cat { def func = ??? }
+           |(new Cat).func
+           |// scala.NotImplementedError: an implementation is missing
+           |//  at scala.Predef$.$qmark$qmark$qmark(Predef.scala:396)
            |//  at repl.MdocSession$MdocApp$Cat$1.func(multiple-statements.md:8)
            |//  at repl.MdocSession$MdocApp.$init$$$anonfun$1(multiple-statements.md:9)
            |```""".stripMargin,

@@ -4,6 +4,7 @@ import java.io.ByteArrayOutputStream
 import java.io.PrintStream
 import mdoc.document.*
 import mdoc.internal.document.Compat.TPrint
+import scala.annotation.nowarn
 import scala.collection.mutable.ArrayBuffer
 import scala.language.experimental.macros
 import scala.util.control.NonFatal
@@ -27,6 +28,8 @@ trait DocumentBuilder {
   def println(): Unit = myPs.println()
   def println(x: Any): Unit = myPs.println(x)
 
+  // the code mdoc generates calls `$doc`, so Scala 3.9's warning about `$` cannot be acted on
+  @nowarn("msg=should not contain")
   object $doc {
 
     def position(startLine: Int, startColumn: Int, endLine: Int, endColumn: Int): RangePosition = {

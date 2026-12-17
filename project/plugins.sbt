@@ -25,3 +25,11 @@ Compile / unmanagedSourceDirectories ++= {
   val variant = if (scalaBinaryVersion.value == "3") "scala-3" else "scala-2"
   Seq(dir / "scala", dir / variant)
 }
+
+// the plugin's sources sit outside this build's base, and Scala 3 writes the SemanticDB of a source
+// outside -sourceroot next to the source itself, so the root is the repository, which holds both
+scalacOptions ++= {
+  if (scalaBinaryVersion.value == "3")
+    Seq("-sourceroot", (ThisBuild / baseDirectory).value.getParentFile.toString)
+  else Nil
+}
