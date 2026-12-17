@@ -4,6 +4,10 @@ on:
     branches:
       - main
   pull_request:
+env:
+  SBT_OPTS: -Dsbt.override.build.repos=true -Dsbt.repository.config=${{ github.workspace }}/.github/sbt-repositories
+  # the same chain for coursier outside sbt, such as `//> using dep`
+  COURSIER_REPOSITORIES: ivy2Local|https://maven-central.storage-download.googleapis.com/maven2|central
 jobs:
   checks:
     name: Scalafmt

@@ -7,6 +7,14 @@ import tests.BuildInfo
 
 class DependencySuite extends BaseMarkdownSuite {
   val userHome = System.getProperty("user.home")
+  private lazy val notFoundPrefixes: List[String] =
+    coursierapi.Repository.defaults().toArray.toList.collect {
+      case r: coursierapi.MavenRepository => s"  not found: ${r.getBase.stripSuffix("/")}/"
+    }
+  private def notFound(org: String, pkg: String, version: String): String = {
+    val path = s"$org/$pkg/$version/$pkg-$version.pom"
+    notFoundPrefixes.map(_ + path).mkString("\n")
+  }
   override def postProcessObtained: Map[Compat.ScalaVersion, String => String] =
     Map(
       Compat.All -> { old =>
@@ -147,17 +155,17 @@ class DependencySuite extends BaseMarkdownSuite {
     expectedContains = Seq(
       s"""|error: dep-error.md:4:13: Error downloading org.scalameta:not-exists_${BuildInfo.scalaVersion}:2.3.4
           |<redacted user.home>
-          |  not found: https://repo1.maven.org/maven2/org/scalameta/not-exists_${BuildInfo.scalaVersion}/2.3.4/not-exists_${BuildInfo.scalaVersion}-2.3.4.pom
+          |${notFound("org/scalameta", s"not-exists_${BuildInfo.scalaVersion}", "2.3.4")}
           |import $$dep.`org.scalameta:::not-exists:2.3.4`
           |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^""".stripMargin,
       s"""|error: dep-error.md:3:49: Error downloading org.scalameta:foobar:1.2.1
           |<redacted user.home>
-          |  not found: https://repo1.maven.org/maven2/org/scalameta/foobar/1.2.1/foobar-1.2.1.pom
+          |${notFound("org/scalameta", "foobar", "1.2.1")}
           |import $$dep.`org.scalameta::mmunit:2.3.4`, $$dep.`org.scalameta:foobar:1.2.1`
           |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^""".stripMargin,
       s"""|error: dep-error.md:3:13: Error downloading org.scalameta:mmunit_${BuildInfo.scalaBinaryVersion}:2.3.4
           |<redacted user.home>
-          |  not found: https://repo1.maven.org/maven2/org/scalameta/mmunit_${BuildInfo.scalaBinaryVersion}/2.3.4/mmunit_${BuildInfo.scalaBinaryVersion}-2.3.4.pom
+          |${notFound("org/scalameta", s"mmunit_${BuildInfo.scalaBinaryVersion}", "2.3.4")}
           |import $$dep.`org.scalameta::mmunit:2.3.4`, $$dep.`org.scalameta:foobar:1.2.1`
           |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^""".stripMargin
     )
@@ -177,17 +185,17 @@ class DependencySuite extends BaseMarkdownSuite {
     expectedContains = Seq(
       s"""|error: dep-error-using.md:4:11: Error downloading org.scalameta:not-exists_${BuildInfo.scalaVersion}:2.3.4
           |<redacted user.home>
-          |  not found: https://repo1.maven.org/maven2/org/scalameta/not-exists_${BuildInfo.scalaVersion}/2.3.4/not-exists_${BuildInfo.scalaVersion}-2.3.4.pom
+          |${notFound("org/scalameta", s"not-exists_${BuildInfo.scalaVersion}", "2.3.4")}
           |//> using dep org.scalameta:::not-exists:2.3.4
           |          ^""".stripMargin,
       s"""|error: dep-error-using.md:3:11: Error downloading org.scalameta:foobar:1.2.1
           |<redacted user.home>
-          |  not found: https://repo1.maven.org/maven2/org/scalameta/foobar/1.2.1/foobar-1.2.1.pom
+          |${notFound("org/scalameta", "foobar", "1.2.1")}
           |//> using dep org.scalameta::mmunit:2.3.4 org.scalameta:foobar:1.2.1
           |          ^""".stripMargin,
       s"""|error: dep-error-using.md:3:11: Error downloading org.scalameta:mmunit_${BuildInfo.scalaBinaryVersion}:2.3.4
           |<redacted user.home>
-          |  not found: https://repo1.maven.org/maven2/org/scalameta/mmunit_${BuildInfo.scalaBinaryVersion}/2.3.4/mmunit_${BuildInfo.scalaBinaryVersion}-2.3.4.pom
+          |${notFound("org/scalameta", s"mmunit_${BuildInfo.scalaBinaryVersion}", "2.3.4")}
           |//> using dep org.scalameta::mmunit:2.3.4 org.scalameta:foobar:1.2.1
           |          ^""".stripMargin
     )

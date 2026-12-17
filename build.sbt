@@ -443,7 +443,10 @@ lazy val plugin = project
     scriptedLaunchOpts ++= Seq(
       "-Xmx2048M",
       s"-Dplugin.version=${version.value}"
-    )
+    ),
+    // scripted runs java, not the sbt script, so its builds miss SBT_OPTS
+    scriptedLaunchOpts ++= List("sbt.override.build.repos", "sbt.repository.config")
+      .flatMap(k => sys.props.get(k).map(v => s"-D$k=$v"))
   )
   .enablePlugins(ScriptedPlugin)
 
