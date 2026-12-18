@@ -106,9 +106,9 @@ jobs:
           - "test33"
           - "test39"
           - "testNext"
-          - "'++3.9.0 plugin/test'"
+          - "'++3.9.1-RC1 plugin/test'"
           - "'++2.12.21 scripted'"
-          - "'++3.9.0 scripted'"
+          - "'++3.9.1-RC1 scripted'"
           - "'++3.10.2-RC1!; unit/test; worksheets/test'"
     steps:
       - uses: actions/checkout@v7

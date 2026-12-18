@@ -31,11 +31,11 @@ object Extensions {
   def scala212 = "2.12.21"
   def scala213 = "2.13.18"
   def scala3 = "3.3.9"
-  def scala3LTS = "3.9.0"
+  def scala3LTS = "3.9.1-RC1"
   def scala3next = "3.10.1"
   // Scala 3 versions that are tested, never published: one row each
   def scala3Unpublished = List(scala3LTS, scala3next)
-  def scala3Sbt = "3.9.0"
+  def scala3Sbt = "3.9.1-RC1"
   def scala2Versions = List(scala212, scala213)
   def allScalaVersions = scala2Versions :+ scala3
   def releasedScalaVersions = allScalaVersions.toSet ++ scala3Unpublished + scala3Sbt
