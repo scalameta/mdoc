@@ -1,0 +1,3 @@
+# Test that every path in a list option is resolved
+> mdoc
+> check

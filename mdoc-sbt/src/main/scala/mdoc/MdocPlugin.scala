@@ -4,6 +4,7 @@ import java.io.File
 import sbt.Keys.*
 import sbt.{*, given}
 import scala.collection.mutable.ListBuffer
+import scala.util.matching.Regex
 import xsbti.FileConverter
 import xsbti.VirtualFileRef
 
@@ -290,16 +291,25 @@ object MdocPlugin extends AutoPlugin with MdocPluginCompat {
         case _: ClassNotFoundException => Def.setting(None)
       }
     }
-  /* sbt 2 states a path in scalacOptions as `${OUT}/...` or `${CSR_CACHE}/...`, which scalac cannot open.
-   * A path is the whole option, or follows the last `:` of a prefix such as `-Xplugin:`.
+  /* sbt 2 states a path in scalacOptions as `${OUT}/...` or `${CSR_CACHE}/...`, which scalac cannot
+   * open. The pattern matches one such path:
+   *
+   *   (?<=^|[:,])     the path starts the option or follows a `:` or a `,`. The lookbehind
+   *                   matches no character, so a prefix such as `-Xplugin:` is not matched.
+   *   \$\{[A-Z_]+\}/  the name of a root path, such as `${OUT}`, followed by `/`
+   *   [^:,]*          the rest of the path, up to the next `:` or `,`, or the end of the option
+   *
+   * sbt splits an option that holds several paths at `:` and `,` in the same way.
    */
-  private val VirtualPathOption = """([^$]*:)?(\$\{[A-Z_]+\}/.*)""".r
+  private val VirtualPath = """(?<=^|[:,])\$\{[A-Z_]+\}/[^:,]*""".r
 
   private def resolveVirtualPaths(converter: FileConverter, options: Seq[String]): Seq[String] =
-    options.map {
-      case VirtualPathOption(prefix, path) =>
-        Option(prefix).getOrElse("") + converter.toPath(VirtualFileRef.of(path))
-      case option => option
+    options.map { option =>
+      VirtualPath.replaceAllIn(
+        option,
+        found =>
+          Regex.quoteReplacement(converter.toPath(VirtualFileRef.of(found.matched)).toString)
+      )
     }
 
   private def mdocCompileOptions(ref: Project): Def.Initialize[Task[CompileOptions]] =
