@@ -4,6 +4,7 @@ import java.io.File
 import sbt.Keys.*
 import sbt.{*, given}
 import scala.collection.mutable.ListBuffer
+import scala.util.matching.Regex
 import xsbti.FileConverter
 import xsbti.VirtualFileRef
 
@@ -200,7 +201,7 @@ object MdocPlugin extends AutoPlugin with MdocPluginCompat {
         props.put("out", mdocOut.value.toString)
         props.put(
           "scalacOptions",
-          resolvePluginPaths(fileConverter.value, (Compile / scalacOptions).value).mkString("\n")
+          resolveVirtualPaths(fileConverter.value, (Compile / scalacOptions).value).mkString("\n")
         )
         val classpath = ListBuffer.empty[File]
         // Can't use fullClasspath.value because it introduces cyclic dependency between
@@ -290,20 +291,31 @@ object MdocPlugin extends AutoPlugin with MdocPluginCompat {
         case _: ClassNotFoundException => Def.setting(None)
       }
     }
-  // sbt 2 states a compiler plugin as ${CSR_CACHE}/..., which scalac cannot open
-  private def resolvePluginPaths(converter: FileConverter, options: Seq[String]): Seq[String] = {
-    val prefix = "-Xplugin:"
+  /* sbt 2 states a path in scalacOptions as `${OUT}/...` or `${CSR_CACHE}/...`, which scalac cannot
+   * open. The pattern matches one such path:
+   *
+   *   (?<=^|[:,])     the path starts the option or follows a `:` or a `,`. The lookbehind
+   *                   matches no character, so a prefix such as `-Xplugin:` is not matched.
+   *   \$\{[A-Z_]+\}/  the name of a root path, such as `${OUT}`, followed by `/`
+   *   [^:,]*          the rest of the path, up to the next `:` or `,`, or the end of the option
+   *
+   * sbt splits an option that holds several paths at `:` and `,` in the same way.
+   */
+  private val VirtualPath = """(?<=^|[:,])\$\{[A-Z_]+\}/[^:,]*""".r
+
+  private def resolveVirtualPaths(converter: FileConverter, options: Seq[String]): Seq[String] =
     options.map { option =>
-      val path = option.stripPrefix(prefix)
-      if ((path eq option) || !path.startsWith("${")) option
-      else prefix + converter.toPath(VirtualFileRef.of(path))
+      VirtualPath.replaceAllIn(
+        option,
+        found =>
+          Regex.quoteReplacement(converter.toPath(VirtualFileRef.of(found.matched)).toString)
+      )
     }
-  }
 
   private def mdocCompileOptions(ref: Project): Def.Initialize[Task[CompileOptions]] =
     Def.task {
       CompileOptions(
-        resolvePluginPaths(fileConverter.value, (ref / Compile / scalacOptions).value),
+        resolveVirtualPaths(fileConverter.value, (ref / Compile / scalacOptions).value),
         getClasspathFiles(ref / Compile / fullClasspath).value,
         classloadedSetting(
           ref,

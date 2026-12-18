@@ -1,0 +1,3 @@
+# Test that the semanticdb target of a project is a path on disk
+> mdoc
+> check
