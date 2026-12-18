@@ -2,7 +2,7 @@ ThisBuild / scalaVersion := "3.3.9"
 
 enablePlugins(MdocPlugin)
 
-scalacOptions ++= Seq("-sourcepath", "${BASE}/a:${OUT}/b,${CSR_CACHE}/c")
+scalacOptions ++= Seq("-sourcepath", "${BASE}/a:${CSR_CACHE}/b,${BASE}/c")
 
 TaskKey[Unit]("check") := {
   val file = (Compile / managedResourceDirectories).value.head / "mdoc.properties"
