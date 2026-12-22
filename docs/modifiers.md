@@ -270,7 +270,7 @@ List("with quotes")
 
 ## `width`
 
-The `width=NUMBER` allows you to override max width (deault is 80) of
+The `width=NUMBER` allows you to override max width (default is 80) of
 pretty-printed values.
 
 ````scala mdoc:mdoc

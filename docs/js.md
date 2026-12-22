@@ -392,7 +392,7 @@ mdocVariables := Map(
 ```
 ### Remapping imports at link time
 
-It may be the case that the library you wish to depend on is a facade to some NPM dependency. Mapping the import offers an alterative to bundling, by resolving the dependency out of a CDN. We set mdoc to output ESModules (see `ModuleKind`), and load the dependancies directly in the browser.
+It may be the case that the library you wish to depend on is a facade to some NPM dependency. Mapping the import offers an alternative to bundling, by resolving the dependency out of a CDN. We set mdoc to output ESModules (see `ModuleKind`), and load the dependencies directly in the browser.
 
 To mdocs CLI, you'll need to pass this flag;
 
